@@ -1,0 +1,37 @@
+SET
+ tablas 
+--------
+     17
+(1 row)
+
+     table_name      
+---------------------
+ cliente
+ cliente_telefono
+ documento
+ embarque
+ empleado
+ evento_operacion
+ factura_comercial
+ incidencia
+ operacion
+ partida
+ pedimento
+ politica_requisitos
+ regimen_aduanero
+ regla_requisito
+ requisito_operacion
+ tipo_documento
+ version_documento
+(17 rows)
+
+ id_operacion |    folio     |   estado   | obligatorios | satisfechos | avance_documental 
+--------------+--------------+------------+--------------+-------------+-------------------
+            1 | TRX-DEMO-001 | EN_GESTION |            3 |           0 |              0.00
+(1 row)
+
+psql:/pruebas.sql:14: NOTICE:  OK RFC inv├ílido: new row for relation "cliente" violates check constraint "ck_cliente_01"
+psql:/pruebas.sql:14: NOTICE:  OK RFC duplicado: duplicate key value violates unique constraint "uq_cliente_1"
+psql:/pruebas.sql:14: NOTICE:  OK FK inexistente: insert or update on table "cliente_telefono" violates foreign key constraint "fk20"
+psql:/pruebas.sql:14: NOTICE:  OK materializaci├│n y permisos
+DO
