@@ -1,0 +1,327 @@
+﻿cve_mun,nom_mun,nom_ent,cve_vecino,vecino,entidad_vecino,frontera_km
+09002,Azcapotzalco,Ciudad de M├®xico,09005,Gustavo A. Madero,Ciudad de M├®xico,4.44
+09002,Azcapotzalco,Ciudad de M├®xico,09015,Cuauht├®moc,Ciudad de M├®xico,2.701
+09002,Azcapotzalco,Ciudad de M├®xico,09016,Miguel Hidalgo,Ciudad de M├®xico,5.732
+09002,Azcapotzalco,Ciudad de M├®xico,15057,Naucalpan de Ju├írez,M├®xico,4.129
+09002,Azcapotzalco,Ciudad de M├®xico,15104,Tlalnepantla de Baz,M├®xico,7.696
+09003,Coyoac├ín,Ciudad de M├®xico,09007,Iztapalapa,Ciudad de M├®xico,6.909
+09003,Coyoac├ín,Ciudad de M├®xico,09010,├ülvaro Obreg├│n,Ciudad de M├®xico,8.635
+09003,Coyoac├ín,Ciudad de M├®xico,09012,Tlalpan,Ciudad de M├®xico,12.106
+09003,Coyoac├ín,Ciudad de M├®xico,09013,Xochimilco,Ciudad de M├®xico,2.289
+09003,Coyoac├ín,Ciudad de M├®xico,09014,Benito Ju├írez,Ciudad de M├®xico,3.375
+09004,Cuajimalpa de Morelos,Ciudad de M├®xico,09010,├ülvaro Obreg├│n,Ciudad de M├®xico,28.572
+09004,Cuajimalpa de Morelos,Ciudad de M├®xico,09016,Miguel Hidalgo,Ciudad de M├®xico,4.097
+09004,Cuajimalpa de Morelos,Ciudad de M├®xico,15037,Huixquilucan,M├®xico,20.88
+09005,Gustavo A. Madero,Ciudad de M├®xico,09002,Azcapotzalco,Ciudad de M├®xico,4.44
+09005,Gustavo A. Madero,Ciudad de M├®xico,09015,Cuauht├®moc,Ciudad de M├®xico,2.372
+09005,Gustavo A. Madero,Ciudad de M├®xico,09017,Venustiano Carranza,Ciudad de M├®xico,8.546
+09005,Gustavo A. Madero,Ciudad de M├®xico,15020,Coacalco de Berrioz├íbal,M├®xico,0.682
+09005,Gustavo A. Madero,Ciudad de M├®xico,15033,Ecatepec de Morelos,M├®xico,5.126
+09005,Gustavo A. Madero,Ciudad de M├®xico,15058,Nezahualc├│yotl,M├®xico,5.959
+09005,Gustavo A. Madero,Ciudad de M├®xico,15104,Tlalnepantla de Baz,M├®xico,26.045
+09005,Gustavo A. Madero,Ciudad de M├®xico,15109,Tultitl├ín,M├®xico,3.277
+09006,Iztacalco,Ciudad de M├®xico,09007,Iztapalapa,Ciudad de M├®xico,11.901
+09006,Iztacalco,Ciudad de M├®xico,09014,Benito Ju├írez,Ciudad de M├®xico,3.523
+09006,Iztacalco,Ciudad de M├®xico,09015,Cuauht├®moc,Ciudad de M├®xico,1.183
+09006,Iztacalco,Ciudad de M├®xico,09017,Venustiano Carranza,Ciudad de M├®xico,8.335
+09006,Iztacalco,Ciudad de M├®xico,15058,Nezahualc├│yotl,M├®xico,2.382
+09007,Iztapalapa,Ciudad de M├®xico,09003,Coyoac├ín,Ciudad de M├®xico,6.909
+09007,Iztapalapa,Ciudad de M├®xico,09006,Iztacalco,Ciudad de M├®xico,11.901
+09007,Iztapalapa,Ciudad de M├®xico,09011,Tl├íhuac,Ciudad de M├®xico,15.704
+09007,Iztapalapa,Ciudad de M├®xico,09013,Xochimilco,Ciudad de M├®xico,5.154
+09007,Iztapalapa,Ciudad de M├®xico,09014,Benito Ju├írez,Ciudad de M├®xico,2.296
+09007,Iztapalapa,Ciudad de M├®xico,15058,Nezahualc├│yotl,M├®xico,7.863
+09007,Iztapalapa,Ciudad de M├®xico,15070,La Paz,M├®xico,4.274
+09007,Iztapalapa,Ciudad de M├®xico,15122,Valle de Chalco Solidaridad,M├®xico,1.947
+09008,La Magdalena Contreras,Ciudad de M├®xico,09010,├ülvaro Obreg├│n,Ciudad de M├®xico,25.55
+09008,La Magdalena Contreras,Ciudad de M├®xico,09012,Tlalpan,Ciudad de M├®xico,20.972
+09009,Milpa Alta,Ciudad de M├®xico,09011,Tl├íhuac,Ciudad de M├®xico,8.714
+09009,Milpa Alta,Ciudad de M├®xico,09012,Tlalpan,Ciudad de M├®xico,12.02
+09009,Milpa Alta,Ciudad de M├®xico,09013,Xochimilco,Ciudad de M├®xico,14.78
+09009,Milpa Alta,Ciudad de M├®xico,15025,Chalco,M├®xico,4.904
+09010,├ülvaro Obreg├│n,Ciudad de M├®xico,09003,Coyoac├ín,Ciudad de M├®xico,8.635
+09010,├ülvaro Obreg├│n,Ciudad de M├®xico,09004,Cuajimalpa de Morelos,Ciudad de M├®xico,28.572
+09010,├ülvaro Obreg├│n,Ciudad de M├®xico,09008,La Magdalena Contreras,Ciudad de M├®xico,25.55
+09010,├ülvaro Obreg├│n,Ciudad de M├®xico,09012,Tlalpan,Ciudad de M├®xico,1.749
+09010,├ülvaro Obreg├│n,Ciudad de M├®xico,09014,Benito Ju├írez,Ciudad de M├®xico,6.126
+09010,├ülvaro Obreg├│n,Ciudad de M├®xico,09016,Miguel Hidalgo,Ciudad de M├®xico,7.498
+09011,Tl├íhuac,Ciudad de M├®xico,09007,Iztapalapa,Ciudad de M├®xico,15.704
+09011,Tl├íhuac,Ciudad de M├®xico,09009,Milpa Alta,Ciudad de M├®xico,8.714
+09011,Tl├íhuac,Ciudad de M├®xico,09013,Xochimilco,Ciudad de M├®xico,12.223
+09011,Tl├íhuac,Ciudad de M├®xico,15025,Chalco,M├®xico,4.839
+09011,Tl├íhuac,Ciudad de M├®xico,15122,Valle de Chalco Solidaridad,M├®xico,14.226
+09012,Tlalpan,Ciudad de M├®xico,09003,Coyoac├ín,Ciudad de M├®xico,12.106
+09012,Tlalpan,Ciudad de M├®xico,09008,La Magdalena Contreras,Ciudad de M├®xico,20.972
+09012,Tlalpan,Ciudad de M├®xico,09009,Milpa Alta,Ciudad de M├®xico,12.02
+09012,Tlalpan,Ciudad de M├®xico,09010,├ülvaro Obreg├│n,Ciudad de M├®xico,1.749
+09012,Tlalpan,Ciudad de M├®xico,09013,Xochimilco,Ciudad de M├®xico,25.969
+09013,Xochimilco,Ciudad de M├®xico,09003,Coyoac├ín,Ciudad de M├®xico,2.289
+09013,Xochimilco,Ciudad de M├®xico,09007,Iztapalapa,Ciudad de M├®xico,5.154
+09013,Xochimilco,Ciudad de M├®xico,09009,Milpa Alta,Ciudad de M├®xico,14.78
+09013,Xochimilco,Ciudad de M├®xico,09011,Tl├íhuac,Ciudad de M├®xico,12.223
+09013,Xochimilco,Ciudad de M├®xico,09012,Tlalpan,Ciudad de M├®xico,25.969
+09014,Benito Ju├írez,Ciudad de M├®xico,09003,Coyoac├ín,Ciudad de M├®xico,3.375
+09014,Benito Ju├írez,Ciudad de M├®xico,09006,Iztacalco,Ciudad de M├®xico,3.523
+09014,Benito Ju├írez,Ciudad de M├®xico,09007,Iztapalapa,Ciudad de M├®xico,2.296
+09014,Benito Ju├írez,Ciudad de M├®xico,09010,├ülvaro Obreg├│n,Ciudad de M├®xico,6.126
+09014,Benito Ju├írez,Ciudad de M├®xico,09015,Cuauht├®moc,Ciudad de M├®xico,3.661
+09014,Benito Ju├írez,Ciudad de M├®xico,09016,Miguel Hidalgo,Ciudad de M├®xico,2.027
+09015,Cuauht├®moc,Ciudad de M├®xico,09002,Azcapotzalco,Ciudad de M├®xico,2.701
+09015,Cuauht├®moc,Ciudad de M├®xico,09005,Gustavo A. Madero,Ciudad de M├®xico,2.372
+09015,Cuauht├®moc,Ciudad de M├®xico,09006,Iztacalco,Ciudad de M├®xico,1.183
+09015,Cuauht├®moc,Ciudad de M├®xico,09014,Benito Ju├írez,Ciudad de M├®xico,3.661
+09015,Cuauht├®moc,Ciudad de M├®xico,09016,Miguel Hidalgo,Ciudad de M├®xico,8.123
+09015,Cuauht├®moc,Ciudad de M├®xico,09017,Venustiano Carranza,Ciudad de M├®xico,6.379
+09016,Miguel Hidalgo,Ciudad de M├®xico,09002,Azcapotzalco,Ciudad de M├®xico,5.732
+09016,Miguel Hidalgo,Ciudad de M├®xico,09004,Cuajimalpa de Morelos,Ciudad de M├®xico,4.097
+09016,Miguel Hidalgo,Ciudad de M├®xico,09010,├ülvaro Obreg├│n,Ciudad de M├®xico,7.498
+09016,Miguel Hidalgo,Ciudad de M├®xico,09014,Benito Ju├írez,Ciudad de M├®xico,2.027
+09016,Miguel Hidalgo,Ciudad de M├®xico,09015,Cuauht├®moc,Ciudad de M├®xico,8.123
+09016,Miguel Hidalgo,Ciudad de M├®xico,15037,Huixquilucan,M├®xico,2.01
+09016,Miguel Hidalgo,Ciudad de M├®xico,15057,Naucalpan de Ju├írez,M├®xico,9.93
+09017,Venustiano Carranza,Ciudad de M├®xico,09005,Gustavo A. Madero,Ciudad de M├®xico,8.546
+09017,Venustiano Carranza,Ciudad de M├®xico,09006,Iztacalco,Ciudad de M├®xico,8.335
+09017,Venustiano Carranza,Ciudad de M├®xico,09015,Cuauht├®moc,Ciudad de M├®xico,6.379
+09017,Venustiano Carranza,Ciudad de M├®xico,15058,Nezahualc├│yotl,M├®xico,3.429
+13013,Atotonilco de Tula,Hidalgo,15035,Huehuetoca,M├®xico,3.29
+13069,Tizayuca,Hidalgo,15081,Tec├ímac,M├®xico,3.779
+13069,Tizayuca,Hidalgo,15084,Temascalapa,M├®xico,14.661
+13069,Tizayuca,Hidalgo,15120,Zumpango,M├®xico,14.045
+15002,Acolman,M├®xico,15011,Atenco,M├®xico,3.927
+15002,Acolman,M├®xico,15028,Chiautla,M├®xico,3.753
+15002,Acolman,M├®xico,15033,Ecatepec de Morelos,M├®xico,6.969
+15002,Acolman,M├®xico,15081,Tec├ímac,M├®xico,8.518
+15002,Acolman,M├®xico,15092,Teotihuac├ín,M├®xico,17.486
+15002,Acolman,M├®xico,15093,Tepetlaoxtoc,M├®xico,6.117
+15002,Acolman,M├®xico,15100,Tezoyuca,M├®xico,11.237
+15011,Atenco,M├®xico,15002,Acolman,M├®xico,3.927
+15011,Atenco,M├®xico,15028,Chiautla,M├®xico,0.691
+15011,Atenco,M├®xico,15030,Chiconcuac,M├®xico,5.732
+15011,Atenco,M├®xico,15033,Ecatepec de Morelos,M├®xico,13.893
+15011,Atenco,M├®xico,15099,Texcoco,M├®xico,15.792
+15011,Atenco,M├®xico,15100,Tezoyuca,M├®xico,9.081
+15013,Atizap├ín de Zaragoza,M├®xico,15038,Isidro Fabela,M├®xico,4.248
+15013,Atizap├ín de Zaragoza,M├®xico,15046,Jilotzingo,M├®xico,7.871
+15013,Atizap├ín de Zaragoza,M├®xico,15057,Naucalpan de Ju├írez,M├®xico,13.862
+15013,Atizap├ín de Zaragoza,M├®xico,15060,Nicol├ís Romero,M├®xico,11.239
+15013,Atizap├ín de Zaragoza,M├®xico,15104,Tlalnepantla de Baz,M├®xico,14.663
+15013,Atizap├ín de Zaragoza,M├®xico,15121,Cuautitl├ín Izcalli,M├®xico,6.896
+15020,Coacalco de Berrioz├íbal,M├®xico,09005,Gustavo A. Madero,Ciudad de M├®xico,0.682
+15020,Coacalco de Berrioz├íbal,M├®xico,15033,Ecatepec de Morelos,M├®xico,11.828
+15020,Coacalco de Berrioz├íbal,M├®xico,15108,Tultepec,M├®xico,3.357
+15020,Coacalco de Berrioz├íbal,M├®xico,15109,Tultitl├ín,M├®xico,10.631
+15022,Cocotitl├ín,M├®xico,15025,Chalco,M├®xico,11.041
+15022,Cocotitl├ín,M├®xico,15083,Temamatla,M├®xico,6.751
+15022,Cocotitl├ín,M├®xico,15103,Tlalmanalco,M├®xico,1.995
+15023,Coyotepec,M├®xico,15035,Huehuetoca,M├®xico,17.294
+15023,Coyotepec,M├®xico,15091,Teoloyucan,M├®xico,8.102
+15023,Coyotepec,M├®xico,15095,Tepotzotl├ín,M├®xico,10.878
+15023,Coyotepec,M├®xico,15120,Zumpango,M├®xico,2.738
+15024,Cuautitl├ín,M├®xico,15053,Melchor Ocampo,M├®xico,9.327
+15024,Cuautitl├ín,M├®xico,15059,Nextlalpan,M├®xico,3.594
+15024,Cuautitl├ín,M├®xico,15091,Teoloyucan,M├®xico,16.159
+15024,Cuautitl├ín,M├®xico,15095,Tepotzotl├ín,M├®xico,3.652
+15024,Cuautitl├ín,M├®xico,15108,Tultepec,M├®xico,4.129
+15024,Cuautitl├ín,M├®xico,15109,Tultitl├ín,M├®xico,5.274
+15024,Cuautitl├ín,M├®xico,15120,Zumpango,M├®xico,1.813
+15024,Cuautitl├ín,M├®xico,15121,Cuautitl├ín Izcalli,M├®xico,15.713
+15025,Chalco,M├®xico,09009,Milpa Alta,Ciudad de M├®xico,4.904
+15025,Chalco,M├®xico,09011,Tl├íhuac,Ciudad de M├®xico,4.839
+15025,Chalco,M├®xico,15022,Cocotitl├ín,M├®xico,11.041
+15025,Chalco,M├®xico,15039,Ixtapaluca,M├®xico,39.035
+15025,Chalco,M├®xico,15083,Temamatla,M├®xico,12.489
+15025,Chalco,M├®xico,15103,Tlalmanalco,M├®xico,30.862
+15025,Chalco,M├®xico,15122,Valle de Chalco Solidaridad,M├®xico,10.878
+15028,Chiautla,M├®xico,15002,Acolman,M├®xico,3.753
+15028,Chiautla,M├®xico,15011,Atenco,M├®xico,0.691
+15028,Chiautla,M├®xico,15030,Chiconcuac,M├®xico,8.623
+15028,Chiautla,M├®xico,15069,Papalotla,M├®xico,3.363
+15028,Chiautla,M├®xico,15093,Tepetlaoxtoc,M├®xico,4.362
+15028,Chiautla,M├®xico,15099,Texcoco,M├®xico,3.751
+15028,Chiautla,M├®xico,15100,Tezoyuca,M├®xico,4.945
+15029,Chicoloapan,M├®xico,15031,Chimalhuac├ín,M├®xico,14.988
+15029,Chicoloapan,M├®xico,15039,Ixtapaluca,M├®xico,15.319
+15029,Chicoloapan,M├®xico,15070,La Paz,M├®xico,1.828
+15029,Chicoloapan,M├®xico,15099,Texcoco,M├®xico,16.354
+15030,Chiconcuac,M├®xico,15011,Atenco,M├®xico,5.732
+15030,Chiconcuac,M├®xico,15028,Chiautla,M├®xico,8.623
+15030,Chiconcuac,M├®xico,15099,Texcoco,M├®xico,0.949
+15031,Chimalhuac├ín,M├®xico,15029,Chicoloapan,M├®xico,14.988
+15031,Chimalhuac├ín,M├®xico,15058,Nezahualc├│yotl,M├®xico,8.953
+15031,Chimalhuac├ín,M├®xico,15070,La Paz,M├®xico,8.947
+15031,Chimalhuac├ín,M├®xico,15099,Texcoco,M├®xico,12.229
+15033,Ecatepec de Morelos,M├®xico,09005,Gustavo A. Madero,Ciudad de M├®xico,5.126
+15033,Ecatepec de Morelos,M├®xico,15002,Acolman,M├®xico,6.969
+15033,Ecatepec de Morelos,M├®xico,15011,Atenco,M├®xico,13.893
+15033,Ecatepec de Morelos,M├®xico,15020,Coacalco de Berrioz├íbal,M├®xico,11.828
+15033,Ecatepec de Morelos,M├®xico,15044,Jaltenco,M├®xico,1.053
+15033,Ecatepec de Morelos,M├®xico,15058,Nezahualc├│yotl,M├®xico,4.001
+15033,Ecatepec de Morelos,M├®xico,15081,Tec├ímac,M├®xico,16.701
+15033,Ecatepec de Morelos,M├®xico,15099,Texcoco,M├®xico,1.884
+15033,Ecatepec de Morelos,M├®xico,15104,Tlalnepantla de Baz,M├®xico,10.851
+15035,Huehuetoca,M├®xico,13013,Atotonilco de Tula,Hidalgo,3.29
+15035,Huehuetoca,M├®xico,15023,Coyotepec,M├®xico,17.294
+15035,Huehuetoca,M├®xico,15095,Tepotzotl├ín,M├®xico,13.942
+15035,Huehuetoca,M├®xico,15120,Zumpango,M├®xico,6.728
+15037,Huixquilucan,M├®xico,09004,Cuajimalpa de Morelos,Ciudad de M├®xico,20.88
+15037,Huixquilucan,M├®xico,09016,Miguel Hidalgo,Ciudad de M├®xico,2.01
+15037,Huixquilucan,M├®xico,15057,Naucalpan de Ju├írez,M├®xico,23.471
+15038,Isidro Fabela,M├®xico,15013,Atizap├ín de Zaragoza,M├®xico,4.248
+15038,Isidro Fabela,M├®xico,15046,Jilotzingo,M├®xico,16.387
+15038,Isidro Fabela,M├®xico,15060,Nicol├ís Romero,M├®xico,27.484
+15039,Ixtapaluca,M├®xico,15025,Chalco,M├®xico,39.035
+15039,Ixtapaluca,M├®xico,15029,Chicoloapan,M├®xico,15.319
+15039,Ixtapaluca,M├®xico,15070,La Paz,M├®xico,7.189
+15039,Ixtapaluca,M├®xico,15099,Texcoco,M├®xico,17.103
+15039,Ixtapaluca,M├®xico,15103,Tlalmanalco,M├®xico,6.933
+15039,Ixtapaluca,M├®xico,15122,Valle de Chalco Solidaridad,M├®xico,6.967
+15044,Jaltenco,M├®xico,15033,Ecatepec de Morelos,M├®xico,1.053
+15044,Jaltenco,M├®xico,15059,Nextlalpan,M├®xico,4.078
+15044,Jaltenco,M├®xico,15109,Tultitl├ín,M├®xico,1.655
+15044,Jaltenco,M├®xico,15120,Zumpango,M├®xico,3.545
+15044,Jaltenco,M├®xico,15125,Tonanitla,M├®xico,1.46
+15046,Jilotzingo,M├®xico,15013,Atizap├ín de Zaragoza,M├®xico,7.871
+15046,Jilotzingo,M├®xico,15038,Isidro Fabela,M├®xico,16.387
+15046,Jilotzingo,M├®xico,15057,Naucalpan de Ju├írez,M├®xico,17.883
+15053,Melchor Ocampo,M├®xico,15024,Cuautitl├ín,M├®xico,9.327
+15053,Melchor Ocampo,M├®xico,15059,Nextlalpan,M├®xico,2.803
+15053,Melchor Ocampo,M├®xico,15108,Tultepec,M├®xico,5.674
+15057,Naucalpan de Ju├írez,M├®xico,09002,Azcapotzalco,Ciudad de M├®xico,4.129
+15057,Naucalpan de Ju├írez,M├®xico,09016,Miguel Hidalgo,Ciudad de M├®xico,9.93
+15057,Naucalpan de Ju├írez,M├®xico,15013,Atizap├ín de Zaragoza,M├®xico,13.862
+15057,Naucalpan de Ju├írez,M├®xico,15037,Huixquilucan,M├®xico,23.471
+15057,Naucalpan de Ju├írez,M├®xico,15046,Jilotzingo,M├®xico,17.883
+15057,Naucalpan de Ju├írez,M├®xico,15104,Tlalnepantla de Baz,M├®xico,5.854
+15058,Nezahualc├│yotl,M├®xico,09005,Gustavo A. Madero,Ciudad de M├®xico,5.959
+15058,Nezahualc├│yotl,M├®xico,09006,Iztacalco,Ciudad de M├®xico,2.382
+15058,Nezahualc├│yotl,M├®xico,09007,Iztapalapa,Ciudad de M├®xico,7.863
+15058,Nezahualc├│yotl,M├®xico,09017,Venustiano Carranza,Ciudad de M├®xico,3.429
+15058,Nezahualc├│yotl,M├®xico,15031,Chimalhuac├ín,M├®xico,8.953
+15058,Nezahualc├│yotl,M├®xico,15033,Ecatepec de Morelos,M├®xico,4.001
+15058,Nezahualc├│yotl,M├®xico,15070,La Paz,M├®xico,3.075
+15058,Nezahualc├│yotl,M├®xico,15099,Texcoco,M├®xico,9.647
+15059,Nextlalpan,M├®xico,15024,Cuautitl├ín,M├®xico,3.594
+15059,Nextlalpan,M├®xico,15044,Jaltenco,M├®xico,4.078
+15059,Nextlalpan,M├®xico,15053,Melchor Ocampo,M├®xico,2.803
+15059,Nextlalpan,M├®xico,15081,Tec├ímac,M├®xico,4.584
+15059,Nextlalpan,M├®xico,15108,Tultepec,M├®xico,5.016
+15059,Nextlalpan,M├®xico,15109,Tultitl├ín,M├®xico,0.145
+15059,Nextlalpan,M├®xico,15120,Zumpango,M├®xico,18.024
+15059,Nextlalpan,M├®xico,15125,Tonanitla,M├®xico,5.584
+15060,Nicol├ís Romero,M├®xico,15013,Atizap├ín de Zaragoza,M├®xico,11.239
+15060,Nicol├ís Romero,M├®xico,15038,Isidro Fabela,M├®xico,27.484
+15060,Nicol├ís Romero,M├®xico,15095,Tepotzotl├ín,M├®xico,27.115
+15060,Nicol├ís Romero,M├®xico,15121,Cuautitl├ín Izcalli,M├®xico,8.225
+15069,Papalotla,M├®xico,15028,Chiautla,M├®xico,3.363
+15069,Papalotla,M├®xico,15093,Tepetlaoxtoc,M├®xico,3.467
+15069,Papalotla,M├®xico,15099,Texcoco,M├®xico,2.354
+15070,La Paz,M├®xico,09007,Iztapalapa,Ciudad de M├®xico,4.274
+15070,La Paz,M├®xico,15029,Chicoloapan,M├®xico,1.828
+15070,La Paz,M├®xico,15031,Chimalhuac├ín,M├®xico,8.947
+15070,La Paz,M├®xico,15039,Ixtapaluca,M├®xico,7.189
+15070,La Paz,M├®xico,15058,Nezahualc├│yotl,M├®xico,3.075
+15070,La Paz,M├®xico,15122,Valle de Chalco Solidaridad,M├®xico,3.201
+15075,San Mart├¡n de las Pir├ímides,M├®xico,15084,Temascalapa,M├®xico,2.84
+15075,San Mart├¡n de las Pir├ímides,M├®xico,15092,Teotihuac├ín,M├®xico,26.07
+15075,San Mart├¡n de las Pir├ímides,M├®xico,15093,Tepetlaoxtoc,M├®xico,2.035
+15081,Tec├ímac,M├®xico,13069,Tizayuca,Hidalgo,3.779
+15081,Tec├ímac,M├®xico,15002,Acolman,M├®xico,8.518
+15081,Tec├ímac,M├®xico,15033,Ecatepec de Morelos,M├®xico,16.701
+15081,Tec├ímac,M├®xico,15059,Nextlalpan,M├®xico,4.584
+15081,Tec├ímac,M├®xico,15084,Temascalapa,M├®xico,10.627
+15081,Tec├ímac,M├®xico,15092,Teotihuac├ín,M├®xico,5.992
+15081,Tec├ímac,M├®xico,15120,Zumpango,M├®xico,24.863
+15081,Tec├ímac,M├®xico,15125,Tonanitla,M├®xico,5.967
+15083,Temamatla,M├®xico,15022,Cocotitl├ín,M├®xico,6.751
+15083,Temamatla,M├®xico,15025,Chalco,M├®xico,12.489
+15083,Temamatla,M├®xico,15089,Tenango del Aire,M├®xico,11.88
+15083,Temamatla,M├®xico,15103,Tlalmanalco,M├®xico,3.226
+15084,Temascalapa,M├®xico,13069,Tizayuca,Hidalgo,14.661
+15084,Temascalapa,M├®xico,15075,San Mart├¡n de las Pir├ímides,M├®xico,2.84
+15084,Temascalapa,M├®xico,15081,Tec├ímac,M├®xico,10.627
+15084,Temascalapa,M├®xico,15092,Teotihuac├ín,M├®xico,6.299
+15089,Tenango del Aire,M├®xico,15083,Temamatla,M├®xico,11.88
+15089,Tenango del Aire,M├®xico,15103,Tlalmanalco,M├®xico,4.91
+15091,Teoloyucan,M├®xico,15023,Coyotepec,M├®xico,8.102
+15091,Teoloyucan,M├®xico,15024,Cuautitl├ín,M├®xico,16.159
+15091,Teoloyucan,M├®xico,15095,Tepotzotl├ín,M├®xico,3.328
+15091,Teoloyucan,M├®xico,15120,Zumpango,M├®xico,7.238
+15092,Teotihuac├ín,M├®xico,15002,Acolman,M├®xico,17.486
+15092,Teotihuac├ín,M├®xico,15075,San Mart├¡n de las Pir├ímides,M├®xico,26.07
+15092,Teotihuac├ín,M├®xico,15081,Tec├ímac,M├®xico,5.992
+15092,Teotihuac├ín,M├®xico,15084,Temascalapa,M├®xico,6.299
+15092,Teotihuac├ín,M├®xico,15093,Tepetlaoxtoc,M├®xico,1.715
+15093,Tepetlaoxtoc,M├®xico,15002,Acolman,M├®xico,6.117
+15093,Tepetlaoxtoc,M├®xico,15028,Chiautla,M├®xico,4.362
+15093,Tepetlaoxtoc,M├®xico,15069,Papalotla,M├®xico,3.467
+15093,Tepetlaoxtoc,M├®xico,15075,San Mart├¡n de las Pir├ímides,M├®xico,2.035
+15093,Tepetlaoxtoc,M├®xico,15092,Teotihuac├ín,M├®xico,1.715
+15093,Tepetlaoxtoc,M├®xico,15099,Texcoco,M├®xico,32.251
+15095,Tepotzotl├ín,M├®xico,15023,Coyotepec,M├®xico,10.878
+15095,Tepotzotl├ín,M├®xico,15024,Cuautitl├ín,M├®xico,3.652
+15095,Tepotzotl├ín,M├®xico,15035,Huehuetoca,M├®xico,13.942
+15095,Tepotzotl├ín,M├®xico,15060,Nicol├ís Romero,M├®xico,27.115
+15095,Tepotzotl├ín,M├®xico,15091,Teoloyucan,M├®xico,3.328
+15095,Tepotzotl├ín,M├®xico,15121,Cuautitl├ín Izcalli,M├®xico,15.069
+15099,Texcoco,M├®xico,15011,Atenco,M├®xico,15.792
+15099,Texcoco,M├®xico,15028,Chiautla,M├®xico,3.751
+15099,Texcoco,M├®xico,15029,Chicoloapan,M├®xico,16.354
+15099,Texcoco,M├®xico,15030,Chiconcuac,M├®xico,0.949
+15099,Texcoco,M├®xico,15031,Chimalhuac├ín,M├®xico,12.229
+15099,Texcoco,M├®xico,15033,Ecatepec de Morelos,M├®xico,1.884
+15099,Texcoco,M├®xico,15039,Ixtapaluca,M├®xico,17.103
+15099,Texcoco,M├®xico,15058,Nezahualc├│yotl,M├®xico,9.647
+15099,Texcoco,M├®xico,15069,Papalotla,M├®xico,2.354
+15099,Texcoco,M├®xico,15093,Tepetlaoxtoc,M├®xico,32.251
+15100,Tezoyuca,M├®xico,15002,Acolman,M├®xico,11.237
+15100,Tezoyuca,M├®xico,15011,Atenco,M├®xico,9.081
+15100,Tezoyuca,M├®xico,15028,Chiautla,M├®xico,4.945
+15103,Tlalmanalco,M├®xico,15022,Cocotitl├ín,M├®xico,1.995
+15103,Tlalmanalco,M├®xico,15025,Chalco,M├®xico,30.862
+15103,Tlalmanalco,M├®xico,15039,Ixtapaluca,M├®xico,6.933
+15103,Tlalmanalco,M├®xico,15083,Temamatla,M├®xico,3.226
+15103,Tlalmanalco,M├®xico,15089,Tenango del Aire,M├®xico,4.91
+15104,Tlalnepantla de Baz,M├®xico,09002,Azcapotzalco,Ciudad de M├®xico,7.696
+15104,Tlalnepantla de Baz,M├®xico,09005,Gustavo A. Madero,Ciudad de M├®xico,26.045
+15104,Tlalnepantla de Baz,M├®xico,15013,Atizap├ín de Zaragoza,M├®xico,14.663
+15104,Tlalnepantla de Baz,M├®xico,15033,Ecatepec de Morelos,M├®xico,10.851
+15104,Tlalnepantla de Baz,M├®xico,15057,Naucalpan de Ju├írez,M├®xico,5.854
+15104,Tlalnepantla de Baz,M├®xico,15109,Tultitl├ín,M├®xico,6.621
+15104,Tlalnepantla de Baz,M├®xico,15121,Cuautitl├ín Izcalli,M├®xico,2.937
+15108,Tultepec,M├®xico,15020,Coacalco de Berrioz├íbal,M├®xico,3.357
+15108,Tultepec,M├®xico,15024,Cuautitl├ín,M├®xico,4.129
+15108,Tultepec,M├®xico,15053,Melchor Ocampo,M├®xico,5.674
+15108,Tultepec,M├®xico,15059,Nextlalpan,M├®xico,5.016
+15108,Tultepec,M├®xico,15109,Tultitl├ín,M├®xico,12.999
+15109,Tultitl├ín,M├®xico,09005,Gustavo A. Madero,Ciudad de M├®xico,3.277
+15109,Tultitl├ín,M├®xico,15020,Coacalco de Berrioz├íbal,M├®xico,10.631
+15109,Tultitl├ín,M├®xico,15024,Cuautitl├ín,M├®xico,5.274
+15109,Tultitl├ín,M├®xico,15044,Jaltenco,M├®xico,1.655
+15109,Tultitl├ín,M├®xico,15059,Nextlalpan,M├®xico,0.145
+15109,Tultitl├ín,M├®xico,15104,Tlalnepantla de Baz,M├®xico,6.621
+15109,Tultitl├ín,M├®xico,15108,Tultepec,M├®xico,12.999
+15109,Tultitl├ín,M├®xico,15121,Cuautitl├ín Izcalli,M├®xico,7.941
+15109,Tultitl├ín,M├®xico,15125,Tonanitla,M├®xico,1.457
+15120,Zumpango,M├®xico,13069,Tizayuca,Hidalgo,14.045
+15120,Zumpango,M├®xico,15023,Coyotepec,M├®xico,2.738
+15120,Zumpango,M├®xico,15024,Cuautitl├ín,M├®xico,1.813
+15120,Zumpango,M├®xico,15035,Huehuetoca,M├®xico,6.728
+15120,Zumpango,M├®xico,15044,Jaltenco,M├®xico,3.545
+15120,Zumpango,M├®xico,15059,Nextlalpan,M├®xico,18.024
+15120,Zumpango,M├®xico,15081,Tec├ímac,M├®xico,24.863
+15120,Zumpango,M├®xico,15091,Teoloyucan,M├®xico,7.238
+15121,Cuautitl├ín Izcalli,M├®xico,15013,Atizap├ín de Zaragoza,M├®xico,6.896
+15121,Cuautitl├ín Izcalli,M├®xico,15024,Cuautitl├ín,M├®xico,15.713
+15121,Cuautitl├ín Izcalli,M├®xico,15060,Nicol├ís Romero,M├®xico,8.225
+15121,Cuautitl├ín Izcalli,M├®xico,15095,Tepotzotl├ín,M├®xico,15.069
+15121,Cuautitl├ín Izcalli,M├®xico,15104,Tlalnepantla de Baz,M├®xico,2.937
+15121,Cuautitl├ín Izcalli,M├®xico,15109,Tultitl├ín,M├®xico,7.941
+15122,Valle de Chalco Solidaridad,M├®xico,09007,Iztapalapa,Ciudad de M├®xico,1.947
+15122,Valle de Chalco Solidaridad,M├®xico,09011,Tl├íhuac,Ciudad de M├®xico,14.226
+15122,Valle de Chalco Solidaridad,M├®xico,15025,Chalco,M├®xico,10.878
+15122,Valle de Chalco Solidaridad,M├®xico,15039,Ixtapaluca,M├®xico,6.967
+15122,Valle de Chalco Solidaridad,M├®xico,15070,La Paz,M├®xico,3.201
+15125,Tonanitla,M├®xico,15044,Jaltenco,M├®xico,1.46
+15125,Tonanitla,M├®xico,15059,Nextlalpan,M├®xico,5.584
+15125,Tonanitla,M├®xico,15081,Tec├ímac,M├®xico,5.967
+15125,Tonanitla,M├®xico,15109,Tultitl├ín,M├®xico,1.457
