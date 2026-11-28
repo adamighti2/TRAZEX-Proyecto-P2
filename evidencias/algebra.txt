@@ -1,0 +1,71 @@
+BEGIN
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+1. Selección
+     rfc      |       razon_social        
+--------------+---------------------------
+ DEM260101A01 | Cliente demostración Alfa
+(1 row)
+
+2. Proyección
+ categoria 
+-----------
+ FACTURA
+ GENERICO
+ PEDIMENTO
+(3 rows)
+
+3. Unión
+     rfc      
+--------------
+ DEM260101A01
+(1 row)
+
+4. Intersección
+     rfc      
+--------------
+ DEM260101A01
+(1 row)
+
+5. Diferencia
+     rfc      
+--------------
+ DEM260101B02
+ DEM260101C03
+(2 rows)
+
+6. Producto
+     rfc      | codigo 
+--------------+--------
+ DEM260101A01 | FAC
+ DEM260101A01 | PED
+ DEM260101A01 | EMP
+ DEM260101B02 | FAC
+ DEM260101B02 | PED
+ DEM260101B02 | EMP
+ DEM260101C03 | FAC
+ DEM260101C03 | PED
+ DEM260101C03 | EMP
+(9 rows)
+
+7. Reunión
+    folio     |       razon_social        |   estado   
+--------------+---------------------------+------------
+ TRX-DEMO-001 | Cliente demostración Alfa | EN_GESTION
+(1 row)
+
+8. Agrupación
+    folio     | total 
+--------------+-------
+ TRX-DEMO-001 |     3
+(1 row)
+
+9. División
+    folio     
+--------------
+ TRX-DEMO-001
+(1 row)
+
+ROLLBACK
