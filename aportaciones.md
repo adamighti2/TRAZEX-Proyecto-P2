@@ -1,3 +1,5 @@
-# Aportaciones
+# Aportaciones y herramientas de trabajo
 
-Trabajo individual del estudiante: ejecución local, comprobación del registro web y SQL, pruebas de integridad, consultas SQL, ejecución de la consulta representativa en RelaX, creación del fork, publicación del sitio de Agua y reconstrucción ampliada y ejecución de tres consultas SQL de Agua, con CSV de evidencia. ChatGPT asistió en el diseño, generación de scripts, documentación, análisis del manuscrito y preparación de la presentación. No se atribuyen revisiones de terceros ni pruebas que no se hayan realizado.
+Proyecto individual. Actividades realizadas localmente: arranque de TRAZEX, registro de un cliente de prueba y cotejo mediante SELECT, ejecución de pruebas de integridad y ejercicios SQL, ejecución de la consulta representativa en RelaX, creación y publicación del fork de Agua CDMX, reconstrucción del almacén ampliado y obtención de los CSV de las tres consultas.
+
+Se utilizó ChatGPT como asistencia sustancial en el diseño del modelo, la generación de código y documentación, la resolución de incidencias, el análisis del manuscrito y la elaboración de la presentación. Las evidencias corresponden a las ejecuciones locales efectivamente realizadas.
