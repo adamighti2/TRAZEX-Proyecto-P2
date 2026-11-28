@@ -25,4 +25,4 @@ El formulario envía JSON a una API que usa consultas parametrizadas y un rol Po
 
 La migración contiene vistas de avance, materialización de requisitos, comprobaciones diferidas y una función de cierre. Las reglas empresariales avanzadas (inmutabilidad integral, concurrencia, control de políticas, hash duplicado, ciclos y reapertura) no están implementadas completamente; la interfaz solo demuestra registro de clientes. No se presenta como aplicación comercial terminada.
 
-Metodología y atribución de herramientas: [Aportaciones](aportaciones.md).
+Herramientas: se utilizó IA generativa (ChatGPT) como apoyo en el desarrollo y la documentación. El alcance de la asistencia y las actividades de ejecución local se detallan en [Aportaciones](aportaciones.md).
