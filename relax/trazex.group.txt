@@ -1,0 +1,24 @@
+group: TRAZEX - muestra de carga inicial
+
+C = {
+rfc:string, razon_social:string
+'DEM260101A01', 'Cliente demostración Alfa'
+'DEM260101B02', 'Cliente demostración Beta'
+'DEM260101C03', 'Cliente demostración Gamma'
+}
+O = {
+folio:string, rfc:string, estado:string
+'TRX-DEMO-001', 'DEM260101A01', 'EN_GESTION'
+}
+R = {
+folio:string, codigo:string
+'TRX-DEMO-001', 'FAC'
+'TRX-DEMO-001', 'PED'
+'TRX-DEMO-001', 'EMP'
+}
+T = {
+codigo:string, categoria:string
+'FAC', 'FACTURA'
+'PED', 'PEDIMENTO'
+'EMP', 'GENERICO'
+}

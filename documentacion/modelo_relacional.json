@@ -1,0 +1,2475 @@
+{
+  "version": "4.2-R1",
+  "tables": {
+    "CLIENTE": {
+      "pk": [
+        "id_cliente"
+      ],
+      "columns": {
+        "id_cliente": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Identificador interno estable del registro.",
+          "default": "IDENTITY",
+          "fk_ids": []
+        },
+        "rfc": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(13)",
+          "description": "RFC individual del cliente; normalizado en mayúsculas.",
+          "default": null,
+          "fk_ids": []
+        },
+        "razon_social": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "text",
+          "description": "Nombre legal del cliente.",
+          "default": null,
+          "fk_ids": []
+        },
+        "correo": {
+          "nullable": true,
+          "origin": "Atributo propio",
+          "type": "varchar(254)",
+          "description": "Correo de contacto opcional.",
+          "default": null,
+          "fk_ids": []
+        },
+        "activo": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "boolean",
+          "description": "Habilitación para nuevas asignaciones o registros.",
+          "default": "true",
+          "fk_ids": []
+        }
+      },
+      "unique": [
+        [
+          "rfc"
+        ]
+      ],
+      "checks": [
+        {
+          "id": "ck_cliente_01",
+          "cols": [
+            "rfc"
+          ],
+          "expr": "rfc ~ '^[A-ZÑ&]{3,4}[0-9]{6}[A-Z0-9]{3}$'"
+        }
+      ],
+      "module": "A",
+      "candidate_keys": [
+        [
+          "id_cliente"
+        ],
+        [
+          "rfc"
+        ]
+      ],
+      "fd_basis": [
+        {
+          "lhs": [
+            "id_cliente"
+          ],
+          "rhs": [
+            "rfc",
+            "razon_social",
+            "correo",
+            "activo"
+          ]
+        },
+        {
+          "lhs": [
+            "rfc"
+          ],
+          "rhs": [
+            "id_cliente",
+            "razon_social",
+            "correo",
+            "activo"
+          ]
+        }
+      ]
+    },
+    "EMPLEADO": {
+      "pk": [
+        "id_empleado"
+      ],
+      "columns": {
+        "id_empleado": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Identificador interno estable del registro.",
+          "default": "IDENTITY",
+          "fk_ids": []
+        },
+        "numero_empleado": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(30)",
+          "description": "Número interno del empleado.",
+          "default": null,
+          "fk_ids": []
+        },
+        "nombre": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "text",
+          "description": "Nombre de la persona o elemento del catálogo.",
+          "default": null,
+          "fk_ids": []
+        },
+        "correo_laboral": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(254)",
+          "description": "Correo laboral único, normalizado en minúsculas.",
+          "default": null,
+          "fk_ids": []
+        },
+        "puesto": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "text",
+          "description": "Función laboral descriptiva.",
+          "default": null,
+          "fk_ids": []
+        },
+        "activo": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "boolean",
+          "description": "Habilitación para nuevas asignaciones o registros.",
+          "default": "true",
+          "fk_ids": []
+        },
+        "supervisor_id_empleado": {
+          "type": "bigint",
+          "nullable": true,
+          "origin": "Relación supervisor",
+          "description": "Referencia a EMPLEADO.id_empleado",
+          "default": null,
+          "fk_ids": [
+            "FK01"
+          ]
+        }
+      },
+      "unique": [
+        [
+          "numero_empleado"
+        ],
+        [
+          "correo_laboral"
+        ]
+      ],
+      "checks": [
+        {
+          "id": "ck_empleado_01",
+          "cols": [
+            "supervisor_id_empleado"
+          ],
+          "expr": "supervisor_id_empleado IS NULL OR supervisor_id_empleado <> id_empleado"
+        },
+        {
+          "id": "ck_empleado_02",
+          "cols": [
+            "correo_laboral"
+          ],
+          "expr": "correo_laboral = lower(btrim(correo_laboral))"
+        }
+      ],
+      "module": "A",
+      "candidate_keys": [
+        [
+          "id_empleado"
+        ],
+        [
+          "numero_empleado"
+        ],
+        [
+          "correo_laboral"
+        ]
+      ],
+      "fd_basis": [
+        {
+          "lhs": [
+            "id_empleado"
+          ],
+          "rhs": [
+            "numero_empleado",
+            "nombre",
+            "correo_laboral",
+            "puesto",
+            "activo",
+            "supervisor_id_empleado"
+          ]
+        },
+        {
+          "lhs": [
+            "numero_empleado"
+          ],
+          "rhs": [
+            "id_empleado",
+            "nombre",
+            "correo_laboral",
+            "puesto",
+            "activo",
+            "supervisor_id_empleado"
+          ]
+        },
+        {
+          "lhs": [
+            "correo_laboral"
+          ],
+          "rhs": [
+            "id_empleado",
+            "numero_empleado",
+            "nombre",
+            "puesto",
+            "activo",
+            "supervisor_id_empleado"
+          ]
+        }
+      ]
+    },
+    "REGIMEN_ADUANERO": {
+      "pk": [
+        "id_regimen"
+      ],
+      "columns": {
+        "id_regimen": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Identificador interno estable del registro.",
+          "default": "IDENTITY",
+          "fk_ids": []
+        },
+        "clave": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(20)",
+          "description": "Clave identificadora del régimen.",
+          "default": null,
+          "fk_ids": []
+        },
+        "nombre": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "text",
+          "description": "Nombre de la persona o elemento del catálogo.",
+          "default": null,
+          "fk_ids": []
+        },
+        "activo": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "boolean",
+          "description": "Habilitación para nuevas asignaciones o registros.",
+          "default": "true",
+          "fk_ids": []
+        }
+      },
+      "unique": [
+        [
+          "clave"
+        ]
+      ],
+      "checks": [],
+      "module": "B",
+      "candidate_keys": [
+        [
+          "id_regimen"
+        ],
+        [
+          "clave"
+        ]
+      ],
+      "fd_basis": [
+        {
+          "lhs": [
+            "id_regimen"
+          ],
+          "rhs": [
+            "clave",
+            "nombre",
+            "activo"
+          ]
+        },
+        {
+          "lhs": [
+            "clave"
+          ],
+          "rhs": [
+            "id_regimen",
+            "nombre",
+            "activo"
+          ]
+        }
+      ]
+    },
+    "TIPO_DOCUMENTO": {
+      "pk": [
+        "id_tipo_documento"
+      ],
+      "columns": {
+        "id_tipo_documento": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Identificador interno estable del registro.",
+          "default": "IDENTITY",
+          "fk_ids": []
+        },
+        "codigo": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(30)",
+          "description": "Código interno único del tipo documental.",
+          "default": null,
+          "fk_ids": []
+        },
+        "nombre": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "text",
+          "description": "Nombre de la persona o elemento del catálogo.",
+          "default": null,
+          "fk_ids": []
+        },
+        "categoria_estructural": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(12)",
+          "description": "Determina FACTURA, PEDIMENTO o GENERICO.",
+          "default": null,
+          "fk_ids": []
+        }
+      },
+      "unique": [
+        [
+          "codigo"
+        ]
+      ],
+      "checks": [
+        {
+          "id": "ck_tipo_documento_01",
+          "cols": [
+            "categoria_estructural"
+          ],
+          "expr": "categoria_estructural IN ('FACTURA','PEDIMENTO','GENERICO')"
+        }
+      ],
+      "module": "B",
+      "candidate_keys": [
+        [
+          "id_tipo_documento"
+        ],
+        [
+          "codigo"
+        ]
+      ],
+      "fd_basis": [
+        {
+          "lhs": [
+            "id_tipo_documento"
+          ],
+          "rhs": [
+            "codigo",
+            "nombre",
+            "categoria_estructural"
+          ]
+        },
+        {
+          "lhs": [
+            "codigo"
+          ],
+          "rhs": [
+            "id_tipo_documento",
+            "nombre",
+            "categoria_estructural"
+          ]
+        }
+      ]
+    },
+    "POLITICA_REQUISITOS": {
+      "pk": [
+        "id_politica"
+      ],
+      "columns": {
+        "id_politica": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Identificador interno estable del registro.",
+          "default": "IDENTITY",
+          "fk_ids": []
+        },
+        "direccion": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(3)",
+          "description": "Importación (IMP) o exportación (EXP).",
+          "default": null,
+          "fk_ids": []
+        },
+        "numero_version": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "integer",
+          "description": "Número de versión de política dentro de régimen y dirección.",
+          "default": null,
+          "fk_ids": []
+        },
+        "vigente_desde": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "date",
+          "description": "Primer día de vigencia.",
+          "default": null,
+          "fk_ids": []
+        },
+        "vigente_hasta": {
+          "nullable": true,
+          "origin": "Atributo propio",
+          "type": "date",
+          "description": "Fin exclusivo de vigencia; nulo si abierto.",
+          "default": null,
+          "fk_ids": []
+        },
+        "estado": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(20)",
+          "description": "Estado del ciclo de vida de este registro.",
+          "default": "'BORRADOR'",
+          "fk_ids": []
+        },
+        "id_regimen": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Relación regimen",
+          "description": "Referencia a REGIMEN_ADUANERO.id_regimen",
+          "default": null,
+          "fk_ids": [
+            "FK02"
+          ]
+        }
+      },
+      "unique": [
+        [
+          "id_regimen",
+          "direccion",
+          "numero_version"
+        ]
+      ],
+      "checks": [
+        {
+          "id": "ck_politica_requisitos_01",
+          "cols": [
+            "direccion"
+          ],
+          "expr": "direccion IN ('IMP','EXP')"
+        },
+        {
+          "id": "ck_politica_requisitos_02",
+          "cols": [
+            "numero_version"
+          ],
+          "expr": "numero_version > 0"
+        },
+        {
+          "id": "ck_politica_requisitos_03",
+          "cols": [
+            "vigente_hasta"
+          ],
+          "expr": "vigente_hasta IS NULL OR vigente_hasta > vigente_desde"
+        },
+        {
+          "id": "ck_politica_requisitos_04",
+          "cols": [
+            "estado"
+          ],
+          "expr": "estado IN ('BORRADOR','PUBLICADA')"
+        }
+      ],
+      "module": "B",
+      "candidate_keys": [
+        [
+          "id_politica"
+        ],
+        [
+          "id_regimen",
+          "direccion",
+          "numero_version"
+        ]
+      ],
+      "fd_basis": [
+        {
+          "lhs": [
+            "id_politica"
+          ],
+          "rhs": [
+            "direccion",
+            "numero_version",
+            "vigente_desde",
+            "vigente_hasta",
+            "estado",
+            "id_regimen"
+          ]
+        },
+        {
+          "lhs": [
+            "id_regimen",
+            "direccion",
+            "numero_version"
+          ],
+          "rhs": [
+            "id_politica",
+            "vigente_desde",
+            "vigente_hasta",
+            "estado"
+          ]
+        }
+      ]
+    },
+    "REGLA_REQUISITO": {
+      "pk": [
+        "id_politica",
+        "num_regla"
+      ],
+      "columns": {
+        "id_politica": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Referencia a POLITICA_REQUISITOS.id_politica",
+          "default": null,
+          "fk_ids": [
+            "FK03"
+          ]
+        },
+        "num_regla": {
+          "type": "integer",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Identificador local positivo dentro de su propietario.",
+          "default": null,
+          "fk_ids": []
+        },
+        "obligatorio": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "boolean",
+          "description": "Indica si el requisito bloquea el cierre.",
+          "default": null,
+          "fk_ids": []
+        },
+        "cantidad_minima": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "integer",
+          "description": "Cantidad mínima de documentos válidos distintos.",
+          "default": null,
+          "fk_ids": []
+        },
+        "fundamento": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "text",
+          "description": "Justificación o referencia de la regla configurada.",
+          "default": null,
+          "fk_ids": []
+        },
+        "id_tipo_documento": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Relación tipo",
+          "description": "Referencia a TIPO_DOCUMENTO.id_tipo_documento",
+          "default": null,
+          "fk_ids": [
+            "FK04"
+          ]
+        }
+      },
+      "unique": [
+        [
+          "id_politica",
+          "id_tipo_documento"
+        ]
+      ],
+      "checks": [
+        {
+          "id": "ck_regla_requisito_01",
+          "cols": [
+            "num_regla"
+          ],
+          "expr": "num_regla > 0"
+        },
+        {
+          "id": "ck_regla_requisito_02",
+          "cols": [
+            "cantidad_minima"
+          ],
+          "expr": "cantidad_minima > 0"
+        }
+      ],
+      "module": "B",
+      "candidate_keys": [
+        [
+          "id_politica",
+          "num_regla"
+        ],
+        [
+          "id_politica",
+          "id_tipo_documento"
+        ]
+      ],
+      "fd_basis": [
+        {
+          "lhs": [
+            "id_politica",
+            "num_regla"
+          ],
+          "rhs": [
+            "obligatorio",
+            "cantidad_minima",
+            "fundamento",
+            "id_tipo_documento"
+          ]
+        },
+        {
+          "lhs": [
+            "id_politica",
+            "id_tipo_documento"
+          ],
+          "rhs": [
+            "num_regla",
+            "obligatorio",
+            "cantidad_minima",
+            "fundamento"
+          ]
+        }
+      ]
+    },
+    "OPERACION": {
+      "pk": [
+        "id_operacion"
+      ],
+      "columns": {
+        "id_operacion": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Identificador interno estable del registro.",
+          "default": "IDENTITY",
+          "fk_ids": []
+        },
+        "folio": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(40)",
+          "description": "Identificador comercial único de la operación.",
+          "default": null,
+          "fk_ids": []
+        },
+        "abierta_en": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "timestamptz",
+          "description": "Instante de apertura del expediente.",
+          "default": null,
+          "fk_ids": []
+        },
+        "fecha_objetivo": {
+          "nullable": true,
+          "origin": "Atributo propio",
+          "type": "date",
+          "description": "Fecha prevista de conclusión.",
+          "default": null,
+          "fk_ids": []
+        },
+        "aduana_referencia": {
+          "nullable": true,
+          "origin": "Atributo propio",
+          "type": "text",
+          "description": "Aduana declarada como referencia, sin catálogo legal.",
+          "default": null,
+          "fk_ids": []
+        },
+        "pais_destino": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "char(2)",
+          "description": "Código de país de destino declarado.",
+          "default": null,
+          "fk_ids": []
+        },
+        "estado": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(20)",
+          "description": "Estado del ciclo de vida de este registro.",
+          "default": "'BORRADOR'",
+          "fk_ids": []
+        },
+        "id_cliente": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Relación cliente",
+          "description": "Referencia a CLIENTE.id_cliente",
+          "default": null,
+          "fk_ids": [
+            "FK05"
+          ]
+        },
+        "responsable_id_empleado": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Relación responsable",
+          "description": "Referencia a EMPLEADO.id_empleado",
+          "default": null,
+          "fk_ids": [
+            "FK06"
+          ]
+        },
+        "id_politica": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Relación politica",
+          "description": "Referencia a POLITICA_REQUISITOS.id_politica",
+          "default": null,
+          "fk_ids": [
+            "FK07"
+          ]
+        }
+      },
+      "unique": [
+        [
+          "folio"
+        ]
+      ],
+      "checks": [
+        {
+          "id": "ck_operacion_01",
+          "cols": [
+            "estado"
+          ],
+          "expr": "estado IN ('BORRADOR','EN_GESTION','CERRADA','CANCELADA')"
+        },
+        {
+          "id": "ck_operacion_02",
+          "cols": [
+            "pais_destino"
+          ],
+          "expr": "pais_destino ~ '^[A-Z]{2}$'"
+        }
+      ],
+      "module": "C",
+      "candidate_keys": [
+        [
+          "id_operacion"
+        ],
+        [
+          "folio"
+        ]
+      ],
+      "fd_basis": [
+        {
+          "lhs": [
+            "id_operacion"
+          ],
+          "rhs": [
+            "folio",
+            "abierta_en",
+            "fecha_objetivo",
+            "aduana_referencia",
+            "pais_destino",
+            "estado",
+            "id_cliente",
+            "responsable_id_empleado",
+            "id_politica"
+          ]
+        },
+        {
+          "lhs": [
+            "folio"
+          ],
+          "rhs": [
+            "id_operacion",
+            "abierta_en",
+            "fecha_objetivo",
+            "aduana_referencia",
+            "pais_destino",
+            "estado",
+            "id_cliente",
+            "responsable_id_empleado",
+            "id_politica"
+          ]
+        }
+      ]
+    },
+    "PARTIDA": {
+      "pk": [
+        "id_operacion",
+        "num_partida"
+      ],
+      "columns": {
+        "id_operacion": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Referencia a OPERACION.id_operacion",
+          "default": null,
+          "fk_ids": [
+            "FK08"
+          ]
+        },
+        "num_partida": {
+          "type": "integer",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Identificador local positivo dentro de su propietario.",
+          "default": null,
+          "fk_ids": []
+        },
+        "descripcion": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "text",
+          "description": "Descripción operativa del registro.",
+          "default": null,
+          "fk_ids": []
+        },
+        "fraccion_arancelaria": {
+          "nullable": true,
+          "origin": "Atributo propio",
+          "type": "varchar(10)",
+          "description": "Clasificación declarada; no se valida contra TIGIE.",
+          "default": null,
+          "fk_ids": []
+        },
+        "pais_origen": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "char(2)",
+          "description": "Código de país de origen declarado.",
+          "default": null,
+          "fk_ids": []
+        },
+        "cantidad": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "numeric(18,4)",
+          "description": "Cantidad comercial de la partida.",
+          "default": null,
+          "fk_ids": []
+        },
+        "unidad_comercial": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(30)",
+          "description": "Unidad en que se expresa la cantidad.",
+          "default": null,
+          "fk_ids": []
+        },
+        "valor_unitario": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "numeric(18,4)",
+          "description": "Valor unitario en la moneda declarada.",
+          "default": null,
+          "fk_ids": []
+        },
+        "moneda": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "char(3)",
+          "description": "Código de moneda declarado.",
+          "default": null,
+          "fk_ids": []
+        }
+      },
+      "unique": [],
+      "checks": [
+        {
+          "id": "ck_partida_01",
+          "cols": [
+            "num_partida"
+          ],
+          "expr": "num_partida > 0"
+        },
+        {
+          "id": "ck_partida_02",
+          "cols": [
+            "cantidad"
+          ],
+          "expr": "(cantidad > 0) AND cantidad <> 'NaN'::numeric"
+        },
+        {
+          "id": "ck_partida_03",
+          "cols": [
+            "valor_unitario"
+          ],
+          "expr": "(valor_unitario >= 0) AND valor_unitario <> 'NaN'::numeric"
+        },
+        {
+          "id": "ck_partida_04",
+          "cols": [
+            "moneda"
+          ],
+          "expr": "moneda ~ '^[A-Z]{3}$'"
+        },
+        {
+          "id": "ck_partida_05",
+          "cols": [
+            "pais_origen"
+          ],
+          "expr": "pais_origen ~ '^[A-Z]{2}$'"
+        }
+      ],
+      "module": "C",
+      "candidate_keys": [
+        [
+          "id_operacion",
+          "num_partida"
+        ]
+      ],
+      "fd_basis": [
+        {
+          "lhs": [
+            "id_operacion",
+            "num_partida"
+          ],
+          "rhs": [
+            "descripcion",
+            "fraccion_arancelaria",
+            "pais_origen",
+            "cantidad",
+            "unidad_comercial",
+            "valor_unitario",
+            "moneda"
+          ]
+        }
+      ]
+    },
+    "REQUISITO_OPERACION": {
+      "pk": [
+        "id_requisito"
+      ],
+      "columns": {
+        "id_requisito": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Identificador interno estable del registro.",
+          "default": "IDENTITY",
+          "fk_ids": []
+        },
+        "origen": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(10)",
+          "description": "POLITICA o MANUAL, procedencia del requisito.",
+          "default": null,
+          "fk_ids": []
+        },
+        "obligatorio": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "boolean",
+          "description": "Indica si el requisito bloquea el cierre.",
+          "default": null,
+          "fk_ids": []
+        },
+        "cantidad_minima": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "integer",
+          "description": "Cantidad mínima de documentos válidos distintos.",
+          "default": null,
+          "fk_ids": []
+        },
+        "motivo": {
+          "nullable": true,
+          "origin": "Atributo propio",
+          "type": "text",
+          "description": "Justificación de requisito manual.",
+          "default": null,
+          "fk_ids": []
+        },
+        "id_operacion": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Relación operacion",
+          "description": "Referencia a OPERACION.id_operacion",
+          "default": null,
+          "fk_ids": [
+            "FK09"
+          ]
+        },
+        "id_tipo_documento": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Relación tipo",
+          "description": "Referencia a TIPO_DOCUMENTO.id_tipo_documento",
+          "default": null,
+          "fk_ids": [
+            "FK10"
+          ]
+        }
+      },
+      "unique": [
+        [
+          "id_operacion",
+          "id_tipo_documento"
+        ]
+      ],
+      "checks": [
+        {
+          "id": "ck_requisito_operacion_01",
+          "cols": [
+            "origen"
+          ],
+          "expr": "origen IN ('POLITICA','MANUAL')"
+        },
+        {
+          "id": "ck_requisito_operacion_02",
+          "cols": [
+            "cantidad_minima"
+          ],
+          "expr": "cantidad_minima > 0"
+        },
+        {
+          "id": "ck_requisito_operacion_03",
+          "cols": [
+            "motivo"
+          ],
+          "expr": "origen <> 'MANUAL' OR (motivo IS NOT NULL AND btrim(motivo) <> '')"
+        }
+      ],
+      "module": "D",
+      "candidate_keys": [
+        [
+          "id_requisito"
+        ],
+        [
+          "id_operacion",
+          "id_tipo_documento"
+        ]
+      ],
+      "fd_basis": [
+        {
+          "lhs": [
+            "id_requisito"
+          ],
+          "rhs": [
+            "origen",
+            "obligatorio",
+            "cantidad_minima",
+            "motivo",
+            "id_operacion",
+            "id_tipo_documento"
+          ]
+        },
+        {
+          "lhs": [
+            "id_operacion",
+            "id_tipo_documento"
+          ],
+          "rhs": [
+            "id_requisito",
+            "origen",
+            "obligatorio",
+            "cantidad_minima",
+            "motivo"
+          ]
+        }
+      ]
+    },
+    "DOCUMENTO": {
+      "pk": [
+        "id_documento"
+      ],
+      "columns": {
+        "id_documento": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Identificador interno estable del registro.",
+          "default": "IDENTITY",
+          "fk_ids": []
+        },
+        "titulo": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "text",
+          "description": "Título del documento lógico.",
+          "default": null,
+          "fk_ids": []
+        },
+        "referencia_externa": {
+          "nullable": true,
+          "origin": "Atributo propio",
+          "type": "text",
+          "description": "Referencia externa opcional, no necesariamente única.",
+          "default": null,
+          "fk_ids": []
+        },
+        "creado_en": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "timestamptz",
+          "description": "Instante de alta del documento lógico.",
+          "default": null,
+          "fk_ids": []
+        },
+        "id_requisito": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Relación requisito",
+          "description": "Referencia a REQUISITO_OPERACION.id_requisito",
+          "default": null,
+          "fk_ids": [
+            "FK11"
+          ]
+        }
+      },
+      "unique": [],
+      "checks": [],
+      "module": "D",
+      "candidate_keys": [
+        [
+          "id_documento"
+        ]
+      ],
+      "fd_basis": [
+        {
+          "lhs": [
+            "id_documento"
+          ],
+          "rhs": [
+            "titulo",
+            "referencia_externa",
+            "creado_en",
+            "id_requisito"
+          ]
+        }
+      ]
+    },
+    "VERSION_DOCUMENTO": {
+      "pk": [
+        "id_documento",
+        "num_version"
+      ],
+      "columns": {
+        "id_documento": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Referencia a DOCUMENTO.id_documento",
+          "default": null,
+          "fk_ids": [
+            "FK12"
+          ]
+        },
+        "num_version": {
+          "type": "integer",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Identificador local positivo dentro de su propietario.",
+          "default": null,
+          "fk_ids": []
+        },
+        "nombre_archivo": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "text",
+          "description": "Nombre original del archivo recibido.",
+          "default": null,
+          "fk_ids": []
+        },
+        "localizador_privado": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "text",
+          "description": "Localizador de almacenamiento privado, no contenido binario.",
+          "default": null,
+          "fk_ids": []
+        },
+        "hash_sha256": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "char(64)",
+          "description": "Huella hexadecimal del archivo.",
+          "default": null,
+          "fk_ids": []
+        },
+        "cargada_en": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "timestamptz",
+          "description": "Instante de incorporación de versión.",
+          "default": null,
+          "fk_ids": []
+        },
+        "vence_en": {
+          "nullable": true,
+          "origin": "Atributo propio",
+          "type": "timestamptz",
+          "description": "Instante de vencimiento exclusivo, si aplica.",
+          "default": null,
+          "fk_ids": []
+        },
+        "resultado_revision": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(10)",
+          "description": "PENDIENTE, APROBADA o RECHAZADA.",
+          "default": "'PENDIENTE'",
+          "fk_ids": []
+        },
+        "revisada_en": {
+          "nullable": true,
+          "origin": "Atributo propio",
+          "type": "timestamptz",
+          "description": "Instante de decisión terminal.",
+          "default": null,
+          "fk_ids": []
+        },
+        "observaciones": {
+          "nullable": true,
+          "origin": "Atributo propio",
+          "type": "text",
+          "description": "Observaciones de revisión; obligatorias en rechazo.",
+          "default": null,
+          "fk_ids": []
+        },
+        "revisor_id_empleado": {
+          "type": "bigint",
+          "nullable": true,
+          "origin": "Relación revisor",
+          "description": "Referencia a EMPLEADO.id_empleado",
+          "default": null,
+          "fk_ids": [
+            "FK13"
+          ]
+        }
+      },
+      "unique": [],
+      "checks": [
+        {
+          "id": "ck_version_documento_01",
+          "cols": [
+            "num_version"
+          ],
+          "expr": "num_version > 0"
+        },
+        {
+          "id": "ck_version_documento_02",
+          "cols": [
+            "hash_sha256"
+          ],
+          "expr": "hash_sha256 ~ '^[0-9a-f]{64}$'"
+        },
+        {
+          "id": "ck_version_documento_03",
+          "cols": [
+            "resultado_revision"
+          ],
+          "expr": "resultado_revision IN ('PENDIENTE','APROBADA','RECHAZADA')"
+        },
+        {
+          "id": "ck_version_documento_04",
+          "cols": [
+            "resultado_revision",
+            "revisada_en",
+            "revisor_id_empleado"
+          ],
+          "expr": "(resultado_revision = 'PENDIENTE' AND revisada_en IS NULL AND revisor_id_empleado IS NULL) OR (resultado_revision IN ('APROBADA','RECHAZADA') AND revisada_en IS NOT NULL AND revisor_id_empleado IS NOT NULL AND revisada_en >= cargada_en)"
+        },
+        {
+          "id": "ck_version_documento_05",
+          "cols": [
+            "observaciones"
+          ],
+          "expr": "resultado_revision <> 'RECHAZADA' OR (observaciones IS NOT NULL AND btrim(observaciones) <> '')"
+        }
+      ],
+      "module": "D",
+      "candidate_keys": [
+        [
+          "id_documento",
+          "num_version"
+        ]
+      ],
+      "fd_basis": [
+        {
+          "lhs": [
+            "id_documento",
+            "num_version"
+          ],
+          "rhs": [
+            "nombre_archivo",
+            "localizador_privado",
+            "hash_sha256",
+            "cargada_en",
+            "vence_en",
+            "resultado_revision",
+            "revisada_en",
+            "observaciones",
+            "revisor_id_empleado"
+          ]
+        }
+      ]
+    },
+    "FACTURA_COMERCIAL": {
+      "pk": [
+        "id_documento",
+        "num_version"
+      ],
+      "columns": {
+        "id_documento": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Referencia a VERSION_DOCUMENTO.id_documento",
+          "default": null,
+          "fk_ids": [
+            "FK18"
+          ]
+        },
+        "num_version": {
+          "type": "integer",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Referencia a VERSION_DOCUMENTO.num_version",
+          "default": null,
+          "fk_ids": [
+            "FK18"
+          ]
+        },
+        "numero_factura": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(80)",
+          "description": "Referencia comercial declarada de la factura.",
+          "default": null,
+          "fk_ids": []
+        },
+        "fecha_factura": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "date",
+          "description": "Fecha de emisión declarada.",
+          "default": null,
+          "fk_ids": []
+        },
+        "emisor": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "text",
+          "description": "Nombre del emisor declarado en la factura.",
+          "default": null,
+          "fk_ids": []
+        },
+        "total_declarado": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "numeric(18,2)",
+          "description": "Importe total declarado, no calculado por TRAZEX.",
+          "default": null,
+          "fk_ids": []
+        },
+        "moneda": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "char(3)",
+          "description": "Código de moneda declarado.",
+          "default": null,
+          "fk_ids": []
+        }
+      },
+      "unique": [],
+      "checks": [
+        {
+          "id": "ck_factura_comercial_01",
+          "cols": [
+            "total_declarado"
+          ],
+          "expr": "(total_declarado >= 0) AND total_declarado <> 'NaN'::numeric"
+        },
+        {
+          "id": "ck_factura_comercial_02",
+          "cols": [
+            "moneda"
+          ],
+          "expr": "moneda ~ '^[A-Z]{3}$'"
+        }
+      ],
+      "module": "D",
+      "candidate_keys": [
+        [
+          "id_documento",
+          "num_version"
+        ]
+      ],
+      "fd_basis": [
+        {
+          "lhs": [
+            "id_documento",
+            "num_version"
+          ],
+          "rhs": [
+            "numero_factura",
+            "fecha_factura",
+            "emisor",
+            "total_declarado",
+            "moneda"
+          ]
+        }
+      ]
+    },
+    "PEDIMENTO": {
+      "pk": [
+        "id_documento",
+        "num_version"
+      ],
+      "columns": {
+        "id_documento": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Referencia a VERSION_DOCUMENTO.id_documento",
+          "default": null,
+          "fk_ids": [
+            "FK19"
+          ]
+        },
+        "num_version": {
+          "type": "integer",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Referencia a VERSION_DOCUMENTO.num_version",
+          "default": null,
+          "fk_ids": [
+            "FK19"
+          ]
+        },
+        "referencia_pedimento": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(40)",
+          "description": "Identificación declarada del pedimento.",
+          "default": null,
+          "fk_ids": []
+        },
+        "clave_documental": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(20)",
+          "description": "Clave documental declarada.",
+          "default": null,
+          "fk_ids": []
+        },
+        "fecha_pago": {
+          "nullable": true,
+          "origin": "Atributo propio",
+          "type": "date",
+          "description": "Fecha de pago declarada, si disponible.",
+          "default": null,
+          "fk_ids": []
+        },
+        "contribuciones_mxn": {
+          "nullable": true,
+          "origin": "Atributo propio",
+          "type": "numeric(18,2)",
+          "description": "Contribuciones declaradas en pesos; no cálculo fiscal.",
+          "default": null,
+          "fk_ids": []
+        }
+      },
+      "unique": [],
+      "checks": [
+        {
+          "id": "ck_pedimento_01",
+          "cols": [
+            "contribuciones_mxn"
+          ],
+          "expr": "(contribuciones_mxn IS NULL OR contribuciones_mxn >= 0) AND contribuciones_mxn <> 'NaN'::numeric"
+        }
+      ],
+      "module": "D",
+      "candidate_keys": [
+        [
+          "id_documento",
+          "num_version"
+        ]
+      ],
+      "fd_basis": [
+        {
+          "lhs": [
+            "id_documento",
+            "num_version"
+          ],
+          "rhs": [
+            "referencia_pedimento",
+            "clave_documental",
+            "fecha_pago",
+            "contribuciones_mxn"
+          ]
+        }
+      ]
+    },
+    "EMBARQUE": {
+      "pk": [
+        "id_embarque"
+      ],
+      "columns": {
+        "id_embarque": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Identificador interno estable del registro.",
+          "default": "IDENTITY",
+          "fk_ids": []
+        },
+        "referencia": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(80)",
+          "description": "Referencia de seguimiento del embarque.",
+          "default": null,
+          "fk_ids": []
+        },
+        "modalidad": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(20)",
+          "description": "Modo de transporte declarado.",
+          "default": null,
+          "fk_ids": []
+        },
+        "transportista": {
+          "nullable": true,
+          "origin": "Atributo propio",
+          "type": "text",
+          "description": "Nombre de transportista declarado, si conocido.",
+          "default": null,
+          "fk_ids": []
+        },
+        "salida_prevista": {
+          "nullable": true,
+          "origin": "Atributo propio",
+          "type": "timestamptz",
+          "description": "Instante previsto de salida.",
+          "default": null,
+          "fk_ids": []
+        },
+        "llegada_prevista": {
+          "nullable": true,
+          "origin": "Atributo propio",
+          "type": "timestamptz",
+          "description": "Instante previsto de llegada.",
+          "default": null,
+          "fk_ids": []
+        },
+        "llegada_real": {
+          "nullable": true,
+          "origin": "Atributo propio",
+          "type": "timestamptz",
+          "description": "Instante real de llegada.",
+          "default": null,
+          "fk_ids": []
+        },
+        "estado": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(20)",
+          "description": "Estado del ciclo de vida de este registro.",
+          "default": "'PLANIFICADO'",
+          "fk_ids": []
+        },
+        "id_operacion": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Relación operacion",
+          "description": "Referencia a OPERACION.id_operacion",
+          "default": null,
+          "fk_ids": [
+            "FK14"
+          ]
+        }
+      },
+      "unique": [],
+      "checks": [
+        {
+          "id": "ck_embarque_01",
+          "cols": [
+            "estado"
+          ],
+          "expr": "estado IN ('PLANIFICADO','EN_TRANSITO','ENTREGADO','CANCELADO')"
+        },
+        {
+          "id": "ck_embarque_02",
+          "cols": [
+            "llegada_prevista"
+          ],
+          "expr": "salida_prevista IS NULL OR llegada_prevista IS NULL OR llegada_prevista >= salida_prevista"
+        },
+        {
+          "id": "ck_embarque_03",
+          "cols": [
+            "llegada_real"
+          ],
+          "expr": "estado <> 'ENTREGADO' OR llegada_real IS NOT NULL"
+        }
+      ],
+      "module": "E",
+      "candidate_keys": [
+        [
+          "id_embarque"
+        ]
+      ],
+      "fd_basis": [
+        {
+          "lhs": [
+            "id_embarque"
+          ],
+          "rhs": [
+            "referencia",
+            "modalidad",
+            "transportista",
+            "salida_prevista",
+            "llegada_prevista",
+            "llegada_real",
+            "estado",
+            "id_operacion"
+          ]
+        }
+      ]
+    },
+    "INCIDENCIA": {
+      "pk": [
+        "id_incidencia"
+      ],
+      "columns": {
+        "id_incidencia": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Identificador interno estable del registro.",
+          "default": "IDENTITY",
+          "fk_ids": []
+        },
+        "descripcion": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "text",
+          "description": "Descripción operativa del registro.",
+          "default": null,
+          "fk_ids": []
+        },
+        "severidad": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(10)",
+          "description": "Clasificación operativa de gravedad.",
+          "default": null,
+          "fk_ids": []
+        },
+        "bloqueante": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "boolean",
+          "description": "Indica si una incidencia abierta impide cierre.",
+          "default": null,
+          "fk_ids": []
+        },
+        "reportada_en": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "timestamptz",
+          "description": "Instante de reporte de incidencia.",
+          "default": null,
+          "fk_ids": []
+        },
+        "resuelta_en": {
+          "nullable": true,
+          "origin": "Atributo propio",
+          "type": "timestamptz",
+          "description": "Instante de resolución, si resuelta.",
+          "default": null,
+          "fk_ids": []
+        },
+        "resolucion": {
+          "nullable": true,
+          "origin": "Atributo propio",
+          "type": "text",
+          "description": "Descripción de la solución aplicada.",
+          "default": null,
+          "fk_ids": []
+        },
+        "estado": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(20)",
+          "description": "Estado del ciclo de vida de este registro.",
+          "default": "'ABIERTA'",
+          "fk_ids": []
+        },
+        "id_operacion": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Relación operacion",
+          "description": "Referencia a OPERACION.id_operacion",
+          "default": null,
+          "fk_ids": [
+            "FK15"
+          ]
+        }
+      },
+      "unique": [],
+      "checks": [
+        {
+          "id": "ck_incidencia_01",
+          "cols": [
+            "estado"
+          ],
+          "expr": "estado IN ('ABIERTA','RESUELTA')"
+        },
+        {
+          "id": "ck_incidencia_02",
+          "cols": [
+            "severidad"
+          ],
+          "expr": "severidad IN ('BAJA','MEDIA','ALTA','CRITICA')"
+        },
+        {
+          "id": "ck_incidencia_03",
+          "cols": [
+            "resuelta_en",
+            "resolucion"
+          ],
+          "expr": "(estado = 'ABIERTA' AND resuelta_en IS NULL AND resolucion IS NULL) OR (estado = 'RESUELTA' AND resuelta_en IS NOT NULL AND resuelta_en >= reportada_en AND resolucion IS NOT NULL AND btrim(resolucion) <> '')"
+        }
+      ],
+      "module": "E",
+      "candidate_keys": [
+        [
+          "id_incidencia"
+        ]
+      ],
+      "fd_basis": [
+        {
+          "lhs": [
+            "id_incidencia"
+          ],
+          "rhs": [
+            "descripcion",
+            "severidad",
+            "bloqueante",
+            "reportada_en",
+            "resuelta_en",
+            "resolucion",
+            "estado",
+            "id_operacion"
+          ]
+        }
+      ]
+    },
+    "EVENTO_OPERACION": {
+      "pk": [
+        "id_operacion",
+        "secuencia"
+      ],
+      "columns": {
+        "id_operacion": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Referencia a OPERACION.id_operacion",
+          "default": null,
+          "fk_ids": [
+            "FK16"
+          ]
+        },
+        "secuencia": {
+          "type": "integer",
+          "nullable": false,
+          "origin": "Identificador conceptual",
+          "description": "Identificador local positivo dentro de su propietario.",
+          "default": null,
+          "fk_ids": []
+        },
+        "tipo_evento": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "varchar(30)",
+          "description": "Clase de acontecimiento registrado.",
+          "default": null,
+          "fk_ids": []
+        },
+        "ocurrido_en": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "timestamptz",
+          "description": "Instante del evento.",
+          "default": null,
+          "fk_ids": []
+        },
+        "estado_resultante": {
+          "nullable": true,
+          "origin": "Atributo propio",
+          "type": "varchar(20)",
+          "description": "Estado tras una transición; nulo para otros eventos.",
+          "default": null,
+          "fk_ids": []
+        },
+        "descripcion": {
+          "nullable": false,
+          "origin": "Atributo propio",
+          "type": "text",
+          "description": "Descripción operativa del registro.",
+          "default": null,
+          "fk_ids": []
+        },
+        "actor_id_empleado": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Relación actor",
+          "description": "Referencia a EMPLEADO.id_empleado",
+          "default": null,
+          "fk_ids": [
+            "FK17"
+          ]
+        }
+      },
+      "unique": [],
+      "checks": [
+        {
+          "id": "ck_evento_operacion_01",
+          "cols": [
+            "secuencia"
+          ],
+          "expr": "secuencia > 0"
+        },
+        {
+          "id": "ck_evento_operacion_02",
+          "cols": [
+            "estado_resultante"
+          ],
+          "expr": "estado_resultante IS NULL OR estado_resultante IN ('BORRADOR','EN_GESTION','CERRADA','CANCELADA')"
+        }
+      ],
+      "module": "E",
+      "candidate_keys": [
+        [
+          "id_operacion",
+          "secuencia"
+        ]
+      ],
+      "fd_basis": [
+        {
+          "lhs": [
+            "id_operacion",
+            "secuencia"
+          ],
+          "rhs": [
+            "tipo_evento",
+            "ocurrido_en",
+            "estado_resultante",
+            "descripcion",
+            "actor_id_empleado"
+          ]
+        }
+      ]
+    },
+    "CLIENTE_TELEFONO": {
+      "pk": [
+        "id_cliente",
+        "telefono"
+      ],
+      "columns": {
+        "id_cliente": {
+          "type": "bigint",
+          "nullable": false,
+          "origin": "Propietario de atributo multivaluado",
+          "description": "Referencia a CLIENTE.id_cliente",
+          "default": null,
+          "fk_ids": [
+            "FK20"
+          ]
+        },
+        "telefono": {
+          "type": "varchar(32)",
+          "nullable": false,
+          "origin": "Valor de CLIENTE.telefonos",
+          "description": "Teléfono de contacto, texto para conservar prefijos.",
+          "default": null,
+          "fk_ids": []
+        }
+      },
+      "unique": [],
+      "checks": [
+        {
+          "id": "ck_cliente_telefono_01",
+          "cols": [
+            "telefono"
+          ],
+          "expr": "btrim(telefono) <> ''"
+        }
+      ],
+      "module": "A",
+      "candidate_keys": [
+        [
+          "id_cliente",
+          "telefono"
+        ]
+      ],
+      "fd_basis": [
+        {
+          "lhs": [
+            "id_cliente",
+            "telefono"
+          ],
+          "rhs": []
+        }
+      ]
+    }
+  },
+  "foreign_keys": [
+    {
+      "source": "EMPLEADO",
+      "cols": [
+        "supervisor_id_empleado"
+      ],
+      "target": "EMPLEADO",
+      "refs": [
+        "id_empleado"
+      ],
+      "role": "supervisor",
+      "source_card": [
+        0,
+        1
+      ],
+      "target_card": [
+        0,
+        "N"
+      ],
+      "rule": 4,
+      "delete": "SET NULL",
+      "update": "RESTRICT",
+      "id": "FK01"
+    },
+    {
+      "source": "POLITICA_REQUISITOS",
+      "cols": [
+        "id_regimen"
+      ],
+      "target": "REGIMEN_ADUANERO",
+      "refs": [
+        "id_regimen"
+      ],
+      "role": "regimen",
+      "source_card": [
+        1,
+        1
+      ],
+      "target_card": [
+        0,
+        "N"
+      ],
+      "rule": 4,
+      "delete": "RESTRICT",
+      "update": "RESTRICT",
+      "id": "FK02"
+    },
+    {
+      "source": "REGLA_REQUISITO",
+      "cols": [
+        "id_politica"
+      ],
+      "target": "POLITICA_REQUISITOS",
+      "refs": [
+        "id_politica"
+      ],
+      "role": "politica",
+      "source_card": [
+        1,
+        1
+      ],
+      "target_card": [
+        0,
+        "N"
+      ],
+      "rule": 8,
+      "delete": "RESTRICT",
+      "update": "RESTRICT",
+      "id": "FK03"
+    },
+    {
+      "source": "REGLA_REQUISITO",
+      "cols": [
+        "id_tipo_documento"
+      ],
+      "target": "TIPO_DOCUMENTO",
+      "refs": [
+        "id_tipo_documento"
+      ],
+      "role": "tipo",
+      "source_card": [
+        1,
+        1
+      ],
+      "target_card": [
+        0,
+        "N"
+      ],
+      "rule": 4,
+      "delete": "RESTRICT",
+      "update": "RESTRICT",
+      "id": "FK04"
+    },
+    {
+      "source": "OPERACION",
+      "cols": [
+        "id_cliente"
+      ],
+      "target": "CLIENTE",
+      "refs": [
+        "id_cliente"
+      ],
+      "role": "cliente",
+      "source_card": [
+        1,
+        1
+      ],
+      "target_card": [
+        0,
+        "N"
+      ],
+      "rule": 4,
+      "delete": "RESTRICT",
+      "update": "RESTRICT",
+      "id": "FK05"
+    },
+    {
+      "source": "OPERACION",
+      "cols": [
+        "responsable_id_empleado"
+      ],
+      "target": "EMPLEADO",
+      "refs": [
+        "id_empleado"
+      ],
+      "role": "responsable",
+      "source_card": [
+        1,
+        1
+      ],
+      "target_card": [
+        0,
+        "N"
+      ],
+      "rule": 4,
+      "delete": "RESTRICT",
+      "update": "RESTRICT",
+      "id": "FK06"
+    },
+    {
+      "source": "OPERACION",
+      "cols": [
+        "id_politica"
+      ],
+      "target": "POLITICA_REQUISITOS",
+      "refs": [
+        "id_politica"
+      ],
+      "role": "politica",
+      "source_card": [
+        1,
+        1
+      ],
+      "target_card": [
+        0,
+        "N"
+      ],
+      "rule": 4,
+      "delete": "RESTRICT",
+      "update": "RESTRICT",
+      "id": "FK07"
+    },
+    {
+      "source": "PARTIDA",
+      "cols": [
+        "id_operacion"
+      ],
+      "target": "OPERACION",
+      "refs": [
+        "id_operacion"
+      ],
+      "role": "operacion",
+      "source_card": [
+        1,
+        1
+      ],
+      "target_card": [
+        0,
+        "N"
+      ],
+      "rule": 8,
+      "delete": "RESTRICT",
+      "update": "RESTRICT",
+      "id": "FK08"
+    },
+    {
+      "source": "REQUISITO_OPERACION",
+      "cols": [
+        "id_operacion"
+      ],
+      "target": "OPERACION",
+      "refs": [
+        "id_operacion"
+      ],
+      "role": "operacion",
+      "source_card": [
+        1,
+        1
+      ],
+      "target_card": [
+        1,
+        "N"
+      ],
+      "rule": 4,
+      "delete": "RESTRICT",
+      "update": "RESTRICT",
+      "id": "FK09"
+    },
+    {
+      "source": "REQUISITO_OPERACION",
+      "cols": [
+        "id_tipo_documento"
+      ],
+      "target": "TIPO_DOCUMENTO",
+      "refs": [
+        "id_tipo_documento"
+      ],
+      "role": "tipo",
+      "source_card": [
+        1,
+        1
+      ],
+      "target_card": [
+        0,
+        "N"
+      ],
+      "rule": 4,
+      "delete": "RESTRICT",
+      "update": "RESTRICT",
+      "id": "FK10"
+    },
+    {
+      "source": "DOCUMENTO",
+      "cols": [
+        "id_requisito"
+      ],
+      "target": "REQUISITO_OPERACION",
+      "refs": [
+        "id_requisito"
+      ],
+      "role": "requisito",
+      "source_card": [
+        1,
+        1
+      ],
+      "target_card": [
+        0,
+        "N"
+      ],
+      "rule": 4,
+      "delete": "RESTRICT",
+      "update": "RESTRICT",
+      "id": "FK11"
+    },
+    {
+      "source": "VERSION_DOCUMENTO",
+      "cols": [
+        "id_documento"
+      ],
+      "target": "DOCUMENTO",
+      "refs": [
+        "id_documento"
+      ],
+      "role": "documento",
+      "source_card": [
+        1,
+        1
+      ],
+      "target_card": [
+        0,
+        "N"
+      ],
+      "rule": 8,
+      "delete": "RESTRICT",
+      "update": "RESTRICT",
+      "id": "FK12"
+    },
+    {
+      "source": "VERSION_DOCUMENTO",
+      "cols": [
+        "revisor_id_empleado"
+      ],
+      "target": "EMPLEADO",
+      "refs": [
+        "id_empleado"
+      ],
+      "role": "revisor",
+      "source_card": [
+        0,
+        1
+      ],
+      "target_card": [
+        0,
+        "N"
+      ],
+      "rule": 4,
+      "delete": "RESTRICT",
+      "update": "RESTRICT",
+      "id": "FK13"
+    },
+    {
+      "source": "EMBARQUE",
+      "cols": [
+        "id_operacion"
+      ],
+      "target": "OPERACION",
+      "refs": [
+        "id_operacion"
+      ],
+      "role": "operacion",
+      "source_card": [
+        1,
+        1
+      ],
+      "target_card": [
+        0,
+        "N"
+      ],
+      "rule": 4,
+      "delete": "RESTRICT",
+      "update": "RESTRICT",
+      "id": "FK14"
+    },
+    {
+      "source": "INCIDENCIA",
+      "cols": [
+        "id_operacion"
+      ],
+      "target": "OPERACION",
+      "refs": [
+        "id_operacion"
+      ],
+      "role": "operacion",
+      "source_card": [
+        1,
+        1
+      ],
+      "target_card": [
+        0,
+        "N"
+      ],
+      "rule": 4,
+      "delete": "RESTRICT",
+      "update": "RESTRICT",
+      "id": "FK15"
+    },
+    {
+      "source": "EVENTO_OPERACION",
+      "cols": [
+        "id_operacion"
+      ],
+      "target": "OPERACION",
+      "refs": [
+        "id_operacion"
+      ],
+      "role": "operacion",
+      "source_card": [
+        1,
+        1
+      ],
+      "target_card": [
+        0,
+        "N"
+      ],
+      "rule": 8,
+      "delete": "RESTRICT",
+      "update": "RESTRICT",
+      "id": "FK16"
+    },
+    {
+      "source": "EVENTO_OPERACION",
+      "cols": [
+        "actor_id_empleado"
+      ],
+      "target": "EMPLEADO",
+      "refs": [
+        "id_empleado"
+      ],
+      "role": "actor",
+      "source_card": [
+        1,
+        1
+      ],
+      "target_card": [
+        0,
+        "N"
+      ],
+      "rule": 4,
+      "delete": "RESTRICT",
+      "update": "RESTRICT",
+      "id": "FK17"
+    },
+    {
+      "source": "FACTURA_COMERCIAL",
+      "cols": [
+        "id_documento",
+        "num_version"
+      ],
+      "target": "VERSION_DOCUMENTO",
+      "refs": [
+        "id_documento",
+        "num_version"
+      ],
+      "role": "herencia",
+      "source_card": [
+        1,
+        1
+      ],
+      "target_card": [
+        0,
+        1
+      ],
+      "rule": 9,
+      "delete": "RESTRICT",
+      "update": "RESTRICT",
+      "id": "FK18"
+    },
+    {
+      "source": "PEDIMENTO",
+      "cols": [
+        "id_documento",
+        "num_version"
+      ],
+      "target": "VERSION_DOCUMENTO",
+      "refs": [
+        "id_documento",
+        "num_version"
+      ],
+      "role": "herencia",
+      "source_card": [
+        1,
+        1
+      ],
+      "target_card": [
+        0,
+        1
+      ],
+      "rule": 9,
+      "delete": "RESTRICT",
+      "update": "RESTRICT",
+      "id": "FK19"
+    },
+    {
+      "source": "CLIENTE_TELEFONO",
+      "cols": [
+        "id_cliente"
+      ],
+      "target": "CLIENTE",
+      "refs": [
+        "id_cliente"
+      ],
+      "role": "telefonos",
+      "source_card": [
+        1,
+        1
+      ],
+      "target_card": [
+        0,
+        "N"
+      ],
+      "rule": 3,
+      "delete": "CASCADE",
+      "update": "RESTRICT",
+      "id": "FK20"
+    }
+  ],
+  "intertable_rules": [
+    [
+      "R01",
+      "Procedimiento/triggers",
+      "Empleado activo al asignar; prevenir ciclos en supervisión; RFC/correo normalizados. La regex no valida existencia fiscal."
+    ],
+    [
+      "R02",
+      "Publicación transaccional",
+      "Comparar fecha civil de abierta_en en America/Mexico_City con [vigente_desde,vigente_hasta). No solapamiento de vigencias de políticas PUBLICADA por régimen y dirección; al menos una regla obligatoria; congelar atributos y reglas salvo fin de vigencia prospectivo."
+    ],
+    [
+      "R03–R04",
+      "Apertura atómica y control de escritura",
+      "Materializar exactamente una fila por regla de política; permitir tipo manual nuevo con motivo; impedir modificación/borrado de requisitos de política y cambio de política en operación. Cardinalidad mínima 1 en requisito por operación al commit."
+    ],
+    [
+      "R05",
+      "Procedimiento de cierre",
+      "Al menos una partida al cerrar; valor derivado; país/moneda son formato, no catálogo oficial."
+    ],
+    [
+      "R06",
+      "Procedimiento con bloqueo de operación",
+      "Un hash no puede pertenecer a dos documentos del mismo requisito, sí a dos versiones del mismo documento. Detectar duplicados semánticos mediante revisión."
+    ],
+    [
+      "R07",
+      "Control de versiones",
+      "Numeración consecutiva, inmutabilidad del contenido y decisión terminal única; impedir borrar historial; verificar orden temporal."
+    ],
+    [
+      "R08",
+      "Validación diferida/procedimiento",
+      "Categoría vía versión → documento → requisito → tipo. FACTURA/PEDIMENTO exige solo subtipo correcto, GENERICO ninguno. PK/FK de subtipos no garantizan exclusión por sí solas."
+    ],
+    [
+      "R09",
+      "Consulta/vista",
+      "Última versión por número, APROBADA y no vencida en fecha de evaluación; contar documentos distintos. Avance no se almacena."
+    ],
+    [
+      "R10–R11",
+      "Cierre transaccional",
+      "Bloquear operación para todos los cambios relevantes, verificar política materializada, partida, requisitos e incidencias, registrar evento y cambiar estado atómicamente."
+    ],
+    [
+      "R12–R14",
+      "Procedimientos y permisos",
+      "Transiciones, reapertura autorizada con motivo, historial inmutable, actor autenticado, concordancia estado/eventos, permisos; borrar solo datos permitidos. CASCADE en teléfonos solo cuando el borrado del cliente sea autorizado y sin operación referenciada."
+    ]
+  ],
+  "derived": {
+    "PARTIDA": [
+      "valor_partida"
+    ],
+    "OPERACION": [
+      "avance_documental"
+    ],
+    "DOCUMENTO": [
+      "estado_validacion_actual"
+    ]
+  }
+}
