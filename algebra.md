@@ -5,7 +5,7 @@ Grupo [trazex.group.txt](relax/trazex.group.txt). Las relaciones C, O, R y T son
 
 Abrir [RelaX](https://relax.mad.uom.gr/calc.htm?lang=es), Editor de grupo, pegar el archivo y usar el grupo en el editor. Pegar una expresión por vez y ejecutar. Para SQL sobre PostgreSQL, ejecutar `sql/algebra.sql` desde el contenedor mediante `docker compose exec -T db psql -U trazex_admin -d trazex -f /algebra.sql`.
 
-Los resultados de referencia, calculados inicialmente en SQLite, fueron cotejados con la [ejecución real de los nueve ejercicios en PostgreSQL](evidencias/algebra.txt) y coinciden. Falta el cotejo en RelaX. La comparación es por conjunto de filas, sin exigir orden.
+Los resultados de referencia, calculados inicialmente en SQLite, fueron cotejados con la [ejecución real de los nueve ejercicios en PostgreSQL](evidencias/algebra.txt) y coinciden. La consulta representativa 7 se ejecutó también en RelaX: produjo una fila con TRX-DEMO-001, Cliente demostración Alfa y el estado EN_GESTION (el traductor del navegador alteraba visualmente el texto del estado). La captura limpia sin traducción queda pendiente. La comparación es por conjunto de filas, sin exigir orden.
 
 Normalización: [normalizacion.md](normalizacion.md).
 
