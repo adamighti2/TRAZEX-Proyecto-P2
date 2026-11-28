@@ -21,7 +21,7 @@ La arquitectura añade una proyección declarativa R2RML a RDF para consultar re
 
 ## Avance respecto a la versión de congreso
 
-Según la introducción de v3, frente a ICOKG 2026 se añaden la caracterización de la base de facturación, indicadores por habitante y comparación censal, análisis de sensibilidad de anomalías y su contraste con la distribución real, así como la ampliación metropolitana y su grafo con polígonos oficiales. La vecindad original era proximidad de centroides; la extensión usa contacto de polígonos para colonias y una relación documentada de frontera compartida para municipios. Esta comparación se basa en lo que el manuscrito declara sobre la versión anterior; no se afirma haber cotejado una entrega personal del primer parcial.
+Según la introducción de v3, frente a ICOKG 2026 se añaden la caracterización de la base de facturación, indicadores por habitante y comparación censal, análisis de sensibilidad de anomalías y su contraste con la distribución real, así como la ampliación metropolitana y su grafo con polígonos oficiales. La vecindad original era proximidad de centroides; la extensión usa contacto de polígonos para colonias y una relación documentada de frontera compartida para municipios. La comparación se refiere a los cambios respecto de la versión de congreso descritos en la introducción del manuscrito.
 
 ## Propuesta 1 — Reconstrucción reproducible con recuperación automática desde el corpus
 
@@ -43,4 +43,4 @@ Según la introducción de v3, frente a ICOKG 2026 se añaden la caracterizació
 
 El artículo convierte información pública heterogénea en un almacén dimensional consultable y un grafo territorial. Su ampliación abarca 63 municipios y casi 2.8 millones de filas. El resultado central es que los volúmenes facturados no pueden interpretarse directamente como consumo medido: la cifra doméstica de 47.3 litros por persona al día representa alrededor del 38 % de una estimación independiente. Las anomalías deben interpretarse como señales para investigar. Propongo integrar la recuperación automática del corpus preservado al montaje habitual, porque en nuestro intento una versión de DENUE ya no coincide con el manifiesto; y validar las alertas con datos de medición e incidentes independientes, comprobando su precisión y sensibilidad fuera de la muestra de ajuste.
 
-Fuente analizada: manuscrito v3 completo de 15 páginas, facilitado para la entrega. Cifras del artículo, no resultados de una reconstrucción local propia. Las mejoras son propuestas, no implementaciones realizadas.
+Fuente: manuscrito v3 de 15 páginas. Las cifras de esta sección proceden del artículo; los resultados de ejecución local se documentan por separado en [consultas.md](consultas.md). Las mejoras son propuestas, no implementaciones realizadas.
