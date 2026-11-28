@@ -1,6 +1,6 @@
 # TRAZEX v4.2 — Especificación conceptual
 
-Estado: propuesta consolidada para revisión; no es DDL ejecutado. Sustituye v3 al aprobarse.
+Especificación conceptual de TRAZEX. Describe el diseño de referencia; el alcance de la implementación académica se establece en el [README principal](../README.md).
 
 Alcance: control de expedientes y seguimiento de operaciones mexicanas, sin validación legal automática, cálculo fiscal, contabilidad ni distribución de partidas por embarque.
 
@@ -158,7 +158,7 @@ VERSION_DOCUMENTO → FACTURA_COMERCIAL, PEDIMENTO. Disjunta y parcial; clave he
 
 - Cada política regula únicamente el expediente, no acredita cumplimiento legal.
 
-## Pruebas de aceptación pendientes
+## Casos de aceptación del diseño completo
 
 1. Abrir operación con política vigente y materializar todas las reglas.
 
@@ -174,22 +174,18 @@ VERSION_DOCUMENTO → FACTURA_COMERCIAL, PEDIMENTO. Disjunta y parcial; clave he
 
 7. Comprobar bloqueo compartido ante modificación concurrente del expediente.
 
-## Presentación
+## Alcance de implementación
 
-Organizar alrededor de OPERACION: actores arriba/izquierda, política a izquierda, expediente a derecha, partidas y seguimiento abajo. TIPO_DOCUMENTO entre regla y requisito. EMPLEADO cerca de evento y revisor. Vistas estructural y formal con posiciones compatibles; seleccionar ampliaciones del diagrama original. No es un flujo cronológico.
+La transformación relacional se documenta en [transformacion.md](transformacion.md) y la normalización en [normalizacion.md](../normalizacion.md). La ejecución local del prototipo demuestra el registro de clientes, la integridad básica y la materialización de requisitos; véanse las [evidencias](../evidencias/README.md). Las reglas avanzadas de operación constituyen requisitos de diseño que no se han implementado o probado íntegramente. El caso de negocio es académico y no se ha validado con una empresa real.
 
-## Límites de auditoría
-
-Se comprobaron nombres, referencias, aridad de claves identificadoras, atributos no duplicados, jerarquía y conteos. No se ha demostrado normalización, ejecutado PostgreSQL ni medido legibilidad real de diagramas. Los tipos físicos y FK quedan para transformación. Pendientes: validar comercio exterior con usuario real; estudiar EER, relacional, normalización, álgebra y edición; generar y revisar los diagramas 2.1–2.3.
-
-## Aclaraciones de auditoría v4.2
+## Aclaraciones del modelo
 
 - OPERACION participa en (1,N) requisitos por apertura atómica (R02–R03). La obligación se comprueba al finalizar la transacción, no con una FK aislada.
 - DOCUMENTO puede registrarse antes de recibir su primera versión; su estado derivado es SIN_VERSION y no satisface requisitos.
 - POLITICA_REQUISITOS puede existir en borrador sin reglas; una política publicada exige al menos una obligatoria.
 - Una incidencia abierta solo bloquea cierre si es bloqueante. Los estados documentales se calculan a la fecha de consulta; el cierre acredita cumplimiento a su fecha, no cumplimiento perpetuo.
-- Las claves alternativas y restricciones condicionales están en esta especificación; se transformarán y comprobarán en misión 3–4.
+- Las claves alternativas y restricciones condicionales están en esta especificación; su transformación se documenta en el modelo relacional; su cobertura efectiva depende de las restricciones y procedimientos implementados.
 
-## Auditoría v4.2
+## Casos adicionales de validación
 
-Sin cambios de entidades, atributos, claves ni cardinalidades. Probar duplicados de hash, revisión terminal inmutable, política vencida después de apertura y conservación de historial ante borrado. El hash no prueba identidad semántica.
+Duplicados de hash, revisión terminal inmutable, política vencida después de apertura y conservación del historial ante borrado. El hash no prueba identidad semántica.
