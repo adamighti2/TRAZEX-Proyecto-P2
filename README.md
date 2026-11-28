@@ -1,6 +1,6 @@
 # TRAZEX — Proyecto del segundo parcial de Bases de Datos
 
-**Estado: TRAZEX ejecutado localmente, registro web y SELECT verificados.** Nueve ejercicios SQL ejecutados y cotejados. Consulta representativa en RelaX ejecutada; falta incorporar captura sin traducción automática. Falta completar el montaje de Agua y verificar el manuscrito y la presentación.
+**Estado: TRAZEX ejecutado localmente, registro web y SELECT verificados.** Nueve ejercicios SQL ejecutados y cotejados. Consulta representativa en RelaX ejecutada; falta incorporar captura sin traducción automática. Falta completar el montaje de Agua y preparar la presentación.
 
 Fuente de requisitos: [BD Proyecto Parcial 2 ISC 2027-1](https://drive.google.com/file/d/1VqYPnP23VPPsdVgAlLjWXhB79XRwImRB/view).
 
@@ -9,7 +9,7 @@ Fuente de requisitos: [BD Proyecto Parcial 2 ISC 2027-1](https://drive.google.co
 | Proyecto propio | [Arranque local](#arranque-local) · [diagrama relacional](documentacion/diagrama_relacional.svg) · [esquema](sql/01_esquema.sql) · [carga](sql/03_carga.sql) · [migración](sql/02_migracion.sql) · [permisos](sql/04_permisos.sql) · [pruebas](sql/pruebas.sql) · [evidencias reales de registro y pruebas](evidencias/) |
 | Práctica integrada | [Normalización](normalizacion.md) · [álgebra](algebra.md) · [grupo RelaX](relax/trazex.group.txt) · [SQL](sql/algebra.sql). [Ejecución real de los nueve ejercicios](evidencias/algebra.txt); consulta 7 cotejada visualmente en RelaX; captura limpia pendiente. |
 | Proyecto asignado | [Repositorio oficial](https://github.com/gabrielhuav/Data_Warehouse_IJCOPI) · [montaje](agua/README.md) · [tres consultas y árboles](agua/consultas.md). [Fork propio](https://github.com/adamighti2/Data_Warehouse_IJCOPI) creado y comprobado; publicación, montaje y resultados propios pendientes. |
-| Artículo y exposición | [Nota preliminar y dos propuestas](agua/manuscrito_preliminar.md). Lectura completa, referencia APA 7, presentación y aportaciones pendientes. |
+| Artículo y exposición | [Análisis del manuscrito completo, referencia APA 7 y dos propuestas](agua/manuscrito.md). Presentación y aportaciones pendientes. |
 
 ## Arranque local
 
