@@ -2,7 +2,7 @@
 
 Consultas originales 09, 10 y 14 seleccionadas de [la documentación del autor](https://github.com/gabrielhuav/Data_Warehouse_IJCOPI/blob/main/warehouse_ampliado/consultas/README.md). Los alias de las expresiones representan renombramiento de las relaciones (ρ). Se omite ORDER BY del álgebra clásica, que no impone orden. La consulta 10 usa selección extendida que descarta latitud nula; la 14 renombra las dos columnas de la segunda dimensión. Los operadores principales indicados son los que se destacan en la explicación; la proyección es la raíz en los tres árboles.
 
-Resultados de referencia: [manifiesto](https://github.com/gabrielhuav/Data_Warehouse_IJCOPI/blob/main/ijcopi/datos/manifiesto.json) y exportaciones JSON del repositorio original, no evidencia de ejecución propia. La comparación local queda pendiente.
+Resultados de referencia: [manifiesto](https://github.com/gabrielhuav/Data_Warehouse_IJCOPI/blob/main/ijcopi/datos/manifiesto.json) y exportaciones JSON del repositorio original, no evidencia de ejecución propia. Los tres conteos locales coinciden; [CSV originales y alcance de la comprobación](evidencias/README.md).
 
 ## 09_sequia_zm
 ¿Qué severidad de sequía se registró por municipio metropolitano y fecha?
@@ -29,7 +29,7 @@ Operador destacado: **Selección**.
         └── m: dim_municipio
 ```
 
-**Resultado de referencia:** 27531 filas. Conteo según manifiesto publicado; sin muestra de filas recuperada.
+**Resultado de referencia:** 27531 filas. Conteo según manifiesto publicado. **Resultado local: 27531 filas**, primera fila 09002 | 2003-01-31 | 0. [CSV](evidencias/09_sequia_zm.csv).
 
 ## 10_calidad_zm
 ¿Qué sitios de calidad del agua de la zona metropolitana tienen latitud conocida y qué semáforo reportan?
@@ -52,7 +52,7 @@ Operador destacado: **Proyección**.
         └── m: dim_municipio
 ```
 
-**Resultado de referencia:** 133 filas. 884 | DLHID1437 | POZO EL REFUGIO | ROJO; 888 | DLHID1460M1 | POZO BOXFI | AMARILLO; 1580 | OCAVM0016RNL21 | POZO 4200 RANCHO SAN MATEO (SAN MARTÍN DE LAS PIRÁMIDES) | VERDE. Extracto de columnas del JSON publicado.
+**Resultado de referencia:** 133 filas. 884 | DLHID1437 | POZO EL REFUGIO | ROJO; 888 | DLHID1460M1 | POZO BOXFI | AMARILLO; 1580 | OCAVM0016RNL21 | POZO 4200 RANCHO SAN MATEO (SAN MARTÍN DE LAS PIRÁMIDES) | VERDE. Extracto de columnas del JSON publicado. **Resultado local: 133 filas**. [CSV](evidencias/10_calidad_zm.csv).
 
 ## 14_vecinos_municipio
 ¿Cuáles son los pares dirigidos de municipios vecinos, sus nombres y longitud de frontera?
@@ -76,9 +76,9 @@ Operador destacado: **Reunión**.
     └── n: dim_municipio (segundo alias)
 ```
 
-**Resultado de referencia:** 326 filas. 09002 Azcapotzalco — 09005 Gustavo A. Madero: 4.44 km; 09002 Azcapotzalco — 09015 Cuauhtémoc: 2.701 km; 09002 Azcapotzalco — 09016 Miguel Hidalgo: 5.732 km. Extracto del JSON publicado.
+**Resultado de referencia:** 326 filas. 09002 Azcapotzalco — 09005 Gustavo A. Madero: 4.44 km; 09002 Azcapotzalco — 09015 Cuauhtémoc: 2.701 km; 09002 Azcapotzalco — 09016 Miguel Hidalgo: 5.732 km. Extracto del JSON publicado. **Resultado local: 326 filas**. [CSV](evidencias/14_vecinos_municipio.csv).
 
 ## Comparación y ejecución local
-Ejecutar `AGUA_CONSULTAS.bat` una vez terminado el montaje. Genera CSV reales en `agua/evidencias/`. Comparar cantidad de filas y valores con las exportaciones originales. No afirmar éxito hasta hacerlo.
+Ejecutar `AGUA_CONSULTAS.bat` una vez terminado el montaje. Genera CSV reales en `agua/evidencias/`. Ejecutado después de la carga completa. Coinciden los tres conteos y las muestras de calidad y vecindad, salvo caracteres mal codificados en la salida CSV. No se comprobó identidad de todas las celdas con el JSON del autor. Ver evidencias para el alcance.
 
 Para RelaX deben importarse las relaciones base (no los JSON de salida) con los atributos utilizados y tipos correctos; no se ha ejecutado todavía. La consulta de calidad requiere comprobar soporte de IS NOT NULL; si la versión de RelaX no lo admite, usar selección previa de filas no nulas y explicitar el preprocesamiento. La consigna permite mostrar RelaX cuando operadores y datos lo permitan.
