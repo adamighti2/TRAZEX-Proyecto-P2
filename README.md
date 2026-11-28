@@ -1,15 +1,15 @@
 # TRAZEX — Proyecto del segundo parcial de Bases de Datos
 
-**Estado: TRAZEX ejecutado localmente, registro web y SELECT verificados.** Nueve ejercicios SQL ejecutados y cotejados. Consulta representativa en RelaX ejecutada; falta incorporar captura sin traducción automática. Presentación inicial preparada. Falta completar el montaje ampliado de Agua y las consultas propias.
+**Estado: TRAZEX ejecutado localmente, registro web y SELECT verificados.** Nueve ejercicios SQL ejecutados y cotejados. Consulta representativa en RelaX ejecutada y cotejada en el chat (captura no incorporada). **Agua ampliada reconstruida localmente; las tres consultas SQL coinciden en número de filas con el autor.** Presentación y guion actualizados.
 
 Fuente de requisitos: [BD Proyecto Parcial 2 ISC 2027-1](https://drive.google.com/file/d/1VqYPnP23VPPsdVgAlLjWXhB79XRwImRB/view).
 
 | Bloque | Productos |
 |---|---|
 | Proyecto propio | [Arranque local](#arranque-local) · [diagrama relacional](documentacion/diagrama_relacional.svg) · [esquema](sql/01_esquema.sql) · [carga](sql/03_carga.sql) · [migración](sql/02_migracion.sql) · [permisos](sql/04_permisos.sql) · [pruebas](sql/pruebas.sql) · [evidencias reales de registro y pruebas](evidencias/) |
-| Práctica integrada | [Normalización](normalizacion.md) · [álgebra](algebra.md) · [grupo RelaX](relax/trazex.group.txt) · [SQL](sql/algebra.sql). [Ejecución real de los nueve ejercicios](evidencias/algebra.txt); consulta 7 cotejada visualmente en RelaX; captura limpia pendiente. |
-| Proyecto asignado | [Repositorio oficial](https://github.com/gabrielhuav/Data_Warehouse_IJCOPI) · [montaje](agua/README.md) · [tres consultas y árboles](agua/consultas.md). [Fork propio](https://github.com/adamighti2/Data_Warehouse_IJCOPI) creado y comprobado; [Sitio publicado](https://adamighti2.github.io/Data_Warehouse_IJCOPI/ijcopi/mapa-zm.html) comprobado en navegador; almacén original levantado, ampliación y consultas pendientes. |
-| Artículo y exposición | [Análisis del manuscrito completo, referencia APA 7 y dos propuestas](agua/manuscrito.md). [Presentación](presentacion.html) · [Guion de 13 minutos](guion.md) · [Aportaciones](aportaciones.md). Presentación preparada; ensayo y grabación de respaldo pendientes. |
+| Práctica integrada | [Normalización](normalizacion.md) · [álgebra](algebra.md) · [grupo RelaX](relax/trazex.group.txt) · [SQL](sql/algebra.sql). [Ejecución real de los nueve ejercicios](evidencias/algebra.txt); consulta 7 cotejada visualmente en RelaX. |
+| Proyecto asignado | [Repositorio oficial](https://github.com/gabrielhuav/Data_Warehouse_IJCOPI) · [montaje](agua/README.md) · [tres consultas y árboles](agua/consultas.md). [Fork propio](https://github.com/adamighti2/Data_Warehouse_IJCOPI) creado y comprobado; [Sitio publicado](https://adamighti2.github.io/Data_Warehouse_IJCOPI/ijcopi/mapa-zm.html) comprobado en navegador; almacén ampliado montado y [tres resultados locales comprobados](agua/evidencias/). |
+| Artículo y exposición | [Análisis del manuscrito completo, referencia APA 7 y dos propuestas](agua/manuscrito.md). [Presentación](presentacion.html) · [Guion de 13 minutos](guion.md) · [Aportaciones](aportaciones.md). Presentación preparada; ensayo y grabación de respaldo pendientes para el turno. La práctica independiente del 2 de diciembre requiere trabajo adicional. |
 
 ## Arranque local
 
