@@ -7,4 +7,4 @@ Pruebas realizadas por el estudiante en su computadora el 27 de noviembre de 202
 
 - [algebra.txt](algebra.txt): nueve ejercicios ejecutados en PostgreSQL; coinciden con las filas de referencia (sin exigir orden). ROLLBACK elimina únicamente las vistas temporales.
 
-Pendiente: evidencia de ejecución en RelaX. La captura del formulario fue revisada en el chat, pero no está incorporada al repositorio.
+RelaX: la captura compartida en el chat muestra la consulta 7 ejecutada, el árbol de proyección y reunión y una fila correspondiente a TRX-DEMO-001 y Cliente demostración Alfa. La traducción automática modifica visualmente el estado; falta adjuntar una captura sin traducción. La captura del formulario fue revisada en el chat, pero no está incorporada al repositorio.
