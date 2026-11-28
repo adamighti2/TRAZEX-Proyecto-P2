@@ -1,8 +1,8 @@
 # TRAZEX 4.2-R1 — Transformación del EER
-Fuente: arquitectura v4.2, Práctica 3 (ej. 2–6). Propuesta lógica, no DDL ejecutado.
+Fuente: arquitectura v4.2, Práctica 3 (ej. 2–6). Transformación lógica del modelo conceptual. Los scripts ejecutados y las evidencias del prototipo se encuentran en [sql](../sql) y [evidencias](../evidencias).
 ## Inventario y estrategia
 16 conceptos: 10 fuertes, 4 débiles por identificación, 2 subtipos. 79 atributos propios (incluido el multivaluado), 17 relaciones ordinarias, 3 derivados y una jerarquía. No hay atributos compuestos ni relaciones ternarias, M:N o 1:1 ordinarias; la pertenencia de subtipo es 1:0..1.
-Regla 1: entidades fuertes a tabla; regla 2 no aplica; regla 3: teléfonos a CLIENTE_TELEFONO; regla 4: FK en lado N (incluida recursión); reglas 5–7 no aplican como relaciones ordinarias; regla 8: cuatro PK compuestas; regla 9 estrategia A: supertipo y tablas de subtipo. No se pierde la versión genérica. Se evita duplicar discriminador: se deduce de TIPO_DOCUMENTO; exclusión/completitud condicionada en procedimiento. Regla 6 se refleja en la PK/FK única del subtipo, no es una segunda relación.
+Regla 1: entidades fuertes a tabla; regla 2 no aplica; regla 3: teléfonos a CLIENTE_TELEFONO; regla 4: FK en lado N (incluida recursión); reglas 5–7 no aplican como relaciones ordinarias; regla 8: cuatro PK compuestas; regla 9 estrategia A: supertipo y tablas de subtipo. No se pierde la versión genérica. Se evita duplicar discriminador: se deduce de TIPO_DOCUMENTO; exclusión/completitud condicionada mediante comprobaciones diferidas de la categoría documental. Regla 6 se refleja en la PK/FK única del subtipo, no es una segunda relación.
 ## Tablas y correspondencia
 |Concepto|Tabla|PK|Regla|
 |---|---|---|---|
@@ -49,7 +49,9 @@ Origen y destino expresan participación Chen de la instancia propia; el extremo
 |FK20|CLIENTE_TELEFONO / telefonos / CLIENTE|(1, 1) : (0, 'N')|id_cliente → id_cliente|3|CASCADE|
 ## Preservación de atributos y restricciones
 Los 78 atributos simples propios se conservan en su entidad, los teléfonos en su relación independiente; no se almacenan valor_partida, avance_documental ni estado_validacion_actual. Se preservan todos los identificadores. Las 17 asociaciones se representan por FK y nulabilidad, más dos FK de herencia y una de teléfonos. La participación mínima del padre OPERACION (1,N) no la impone una FK: se garantiza con la apertura atómica.
-## Restricciones no reducibles a FK/CHECK local
+## Reglas de diseño no reducibles a FK/CHECK local
+
+Las siguientes reglas especifican el comportamiento previsto; no todas están implementadas integralmente en el prototipo. El alcance efectivo se describe en el [README](../README.md).
 R01 — Procedimiento/triggers: Empleado activo al asignar; prevenir ciclos en supervisión; RFC/correo normalizados. La regex no valida existencia fiscal.
 R02 — Publicación transaccional: Comparar fecha civil de abierta_en en America/Mexico_City con [vigente_desde,vigente_hasta). No solapamiento de vigencias de políticas PUBLICADA por régimen y dirección; al menos una regla obligatoria; congelar atributos y reglas salvo fin de vigencia prospectivo.
 R03–R04 — Apertura atómica y control de escritura: Materializar exactamente una fila por regla de política; permitir tipo manual nuevo con motivo; impedir modificación/borrado de requisitos de política y cambio de política en operación. Cardinalidad mínima 1 en requisito por operación al commit.
