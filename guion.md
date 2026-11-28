@@ -6,7 +6,7 @@ Presentación: [presentacion.html](presentacion.html). Descargar el archivo o el
 Explicar el problema y alcance. La interfaz demuestra registro de clientes; no es un producto comercial completo.
 
 ## TRAZEX · 0:40–2:20 — Registro real en PostgreSQL
-Mostrar el cliente ya registrado y realizar un registro nuevo con RFC distinto si hay tiempo; consultar exactamente ese RFC en PostgreSQL. No volver a registrar el RFC existente.
+Registrar un cliente nuevo con RFC distinto y consultar exactamente ese RFC en PostgreSQL; mostrar que los valores coinciden. No volver a registrar el RFC existente.
 
 ## TRAZEX · 2:20–3:30 — Modelo e integridad
 Abrir el diagrama completo, señalar cliente y teléfono. Explicar la transacción de registro; las demás reglas avanzadas no están implementadas íntegramente.
@@ -15,7 +15,7 @@ Abrir el diagrama completo, señalar cliente y teléfono. Explicar la transacci�
 C es código del tipo; N nombre, G categoría; R régimen, D dirección, V versión. Explicar que U es ilustrativa y FNBC depende de las DF declaradas, no de observar filas.
 
 ## TRAZEX · 4:50–6:00 — Álgebra y SQL: mismo resultado
-Mostrar grupo cargado y consulta 7; C y O son vistas de muestra de las tablas reales. La traducción automática alteró visualmente el estado. Los requisitos adicionales de la práctica independiente vencen el 2 de diciembre.
+Mostrar grupo cargado y consulta 7; C y O son vistas de muestra de las tablas reales. La traducción automática alteró visualmente el estado.
 
 ## AGUA CDMX · 6:00–7:15 — Almacén territorial de agua
 Abrir el sitio propio y elegir un indicador. Los datos estáticos son exportaciones SQL, no una conexión en vivo con PostgreSQL.
