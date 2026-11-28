@@ -1,6 +1,6 @@
 # Evidencia de ejecución local — 27/11/2026
 
-El almacén ampliado finalizó con el mensaje `almacen ampliado listo` tras recuperar el corpus preservado e instalar libexpat1. Se ejecutó AGUA_CONSULTAS.bat después de concluir la carga. Los archivos son los CSV originales generados por la ejecución local; se conservaron sin modificación.
+El almacén ampliado finalizó con el mensaje `almacen ampliado listo` tras recuperar el corpus preservado e instalar libexpat1. Se ejecutó AGUA_CONSULTAS.bat después de concluir la carga. Los archivos son los CSV originales generados por la ejecución local; se conservaron sin modificación. [Captura de la carga concluida](../../evidencias/carga_agua_completada.png) · [captura del mapa](../../evidencias/mapa_agua.png).
 
 | Consulta | Filas locales | Referencia del autor | CSV |
 |---|---:|---:|---|
