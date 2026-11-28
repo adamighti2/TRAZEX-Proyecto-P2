@@ -21,3 +21,7 @@ La descarga del autor requiere aproximadamente 1.9 GB de fuentes externas. Base 
 4. Volver a TRAZEX y ejecutar AGUA_CONSULTAS.bat para guardar CSV de la propia base. Comparar con los resultados de referencia de [consultas.md](consultas.md). No se han ejecutado estas instrucciones aquí.
 
 Fuentes: [README oficial](https://github.com/gabrielhuav/Data_Warehouse_IJCOPI/blob/main/README.md) y [reconstrucción](https://github.com/gabrielhuav/Data_Warehouse_IJCOPI/blob/main/warehouse_ampliado/README.md).
+
+## Incidencia observada en el montaje (27/11/2026)
+
+El almacén original arrancó mediante Docker Compose y PostgreSQL listó seis tablas: dim_indice_des, dim_tiempo, dim_ubicacion, dim_ubicacion_adyacencia, fact_clima y fact_consumo_agua. El lanzador `py` no estaba disponible en Windows. Se intentó ejecutar el ETL dentro de Docker con Python 3.10. La descarga validó varias fuentes pero rechazó B5, B9d1 y B9d2 por diferencias de tamaño, MD5 y SHA-256 respecto al manifiesto; la descarga quedó sin avance visible en B11. No se cambiaron hashes ni se aceptaron datos diferentes. Se detuvo el descargador y se intentó restaurar el corpus preservado de la distribución actual. El contenedor `agua-restauracion` no apareció en `docker ps -a` y `docker logs` devolvió `No such container: agua-restauracion`. Restauración y ejecución ampliada no comprobadas. La publicación estática del fork sí se comprobó en navegador. Los resultados exportados por el autor no se confunden con resultados locales.
