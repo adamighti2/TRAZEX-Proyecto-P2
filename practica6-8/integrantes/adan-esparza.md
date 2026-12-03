@@ -18,9 +18,9 @@ SQL:
 SELECT DISTINCT t.codigo,r.id_requisito FROM tipo_documento t LEFT JOIN requisito_operacion r USING(id_tipo_documento);
 ```
 
-Resultado PostgreSQL: [CSV](../evidencias/sql/14.csv), 31 filas.
+Resultado PostgreSQL: [CSV](../evidencias/sql/14.csv), 31 fila.
 
-Captura de RelaX: [árbol y resultado](../evidencias/relax/14.png). Cotejo: 14: OK, 31 filas iguales a PostgreSQL.
+Captura de RelaX: [árbol y resultado](../evidencias/relax/14.png). Cotejo: 14: OK, 31 fila iguales a PostgreSQL.
 
 ## 15. ¿Cuántos embarques existen por modalidad de transporte?
 
@@ -38,9 +38,9 @@ SQL:
 SELECT modalidad,COUNT(*) AS total FROM embarque GROUP BY modalidad;
 ```
 
-Resultado PostgreSQL: [CSV](../evidencias/sql/15.csv), 1 filas.
+Resultado PostgreSQL: [CSV](../evidencias/sql/15.csv), 1 fila.
 
-Captura de RelaX: [árbol y resultado](../evidencias/relax/15.png). Cotejo: 15: OK, 1 filas iguales a PostgreSQL.
+Captura de RelaX: [árbol y resultado](../evidencias/relax/15.png). Cotejo: 15: OK, 1 fila iguales a PostgreSQL.
 
 ## 16. ¿Qué operaciones tienen incidencias de severidad alta?
 

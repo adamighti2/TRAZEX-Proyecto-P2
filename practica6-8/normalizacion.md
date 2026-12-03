@@ -330,7 +330,7 @@ Se crea deliberadamente expediente_crudo con datos existentes de operación, cli
 
 **Reunión sin pérdida:** primero se separa Tipo del resto, intersección {T}; T determina todos los atributos de Tipo. Después se separa Requisito de OperacionCliente, intersección {O}; O determina OperacionCliente. Finalmente Operacion y Cliente comparten {C}; C determina Cliente. Cada paso cumple el criterio binario de reunión sin pérdida. Todas las DF indicadas se conservan en una de las cuatro relaciones, por lo que la cubierta se preserva. Las claves alternativas F y D se conservan con UNIQUE.
 
-**Implementación:** [06_tabla_desnormalizada.sql](migraciones/06_tabla_desnormalizada.sql) crea la tabla a partir de la base poblada, migra por SELECT DISTINCT a tablas normalizadas separadas y comprueba la diferencia simétrica entre el original y su reconstrucción. Si hay una fila perdida o extra, falla. No vuelve a capturar datos. La [05_datos_practica.sql](migraciones/05_datos_practica.sql) agrega datos ficticios sin eliminar los existentes. Los conteos reales de la prueba deben comprobarse al ejecutar Docker.
+**Implementación:** [06_tabla_desnormalizada.sql](migraciones/06_tabla_desnormalizada.sql) crea la tabla a partir de la base poblada, migra por SELECT DISTINCT a tablas normalizadas separadas y comprueba la diferencia simétrica entre el original y su reconstrucción. Si hay una fila perdida o extra, falla. No vuelve a capturar datos. La [05_datos_practica.sql](migraciones/05_datos_practica.sql) agrega datos ficticios sin eliminar los existentes. La [evidencia real](evidencias/normalizacion.txt) registra 24 filas originales y 24 reconstruidas, con diferencia simétrica igual a cero.
 
 ## 1.4. Almacén asignado
 

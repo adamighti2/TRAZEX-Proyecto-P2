@@ -1,6 +1,6 @@
 # Álgebra relacional — TRAZEX
 
-Se usa la misma muestra de PostgreSQL en SQL y RelaX. No se compara el orden de las filas. La ejecución genera los CSV; las capturas y la comparación quedan pendientes hasta realizarse. En las expresiones se usa la sintaxis de [RelaX](https://relax.mad.uom.gr/help.htm).
+Se usa la misma muestra de PostgreSQL en SQL y RelaX. No se compara el orden de las filas. La ejecución genera los CSV. Las 13 consultas de este documento y las tres individuales se ejecutaron en RelaX; sus filas coinciden con PostgreSQL. En las expresiones se usa la sintaxis de [RelaX](https://relax.mad.uom.gr/help.htm).
 
 ## 01. ¿Cuál es el tipo documental con código FAC?
 
@@ -18,9 +18,9 @@ SQL:
 SELECT * FROM tipo_documento WHERE codigo='FAC';
 ```
 
-Resultado PostgreSQL: [CSV](evidencias/sql/01.csv), 1 filas.
+Resultado PostgreSQL: [CSV](evidencias/sql/01.csv), 1 fila.
 
-Captura de RelaX: [árbol y resultado](evidencias/relax/01.png). Cotejo: 01: OK, 1 filas iguales a PostgreSQL.
+Captura de RelaX: [árbol y resultado](evidencias/relax/01.png). Cotejo: 01: OK, 1 fila iguales a PostgreSQL.
 
 ## 02. ¿Qué categorías documentales existen?
 
@@ -118,9 +118,9 @@ SQL:
 SELECT id_cliente FROM cliente_telefono INTERSECT SELECT id_cliente FROM operacion;
 ```
 
-Resultado PostgreSQL: [CSV](evidencias/sql/06.csv), 11 filas.
+Resultado PostgreSQL: [CSV](evidencias/sql/06.csv), 11 fila.
 
-Captura de RelaX: [árbol y resultado](evidencias/relax/06.png). Cotejo: 06: OK, 11 filas iguales a PostgreSQL.
+Captura de RelaX: [árbol y resultado](evidencias/relax/06.png). Cotejo: 06: OK, 11 fila iguales a PostgreSQL.
 
 ## 07. ¿Qué combinaciones hipotéticas hay entre los clientes Alfa y Beta y los tipos FAC y PED?
 
@@ -238,9 +238,9 @@ SQL:
 SELECT unidad_comercial,SUM(cantidad) AS unidades FROM partida GROUP BY unidad_comercial;
 ```
 
-Resultado PostgreSQL: [CSV](evidencias/sql/12.csv), 1 filas.
+Resultado PostgreSQL: [CSV](evidencias/sql/12.csv), 1 fila.
 
-Captura de RelaX: [árbol y resultado](evidencias/relax/12.png). Cotejo: 12: OK, 1 filas iguales a PostgreSQL.
+Captura de RelaX: [árbol y resultado](evidencias/relax/12.png). Cotejo: 12: OK, 1 fila iguales a PostgreSQL.
 
 ## 13. ¿Qué operaciones requieren todos los tipos FAC y PED?
 
@@ -258,10 +258,10 @@ SQL:
 SELECT DISTINCT r.id_operacion FROM requisito_operacion r WHERE NOT EXISTS (SELECT 1 FROM tipo_documento t WHERE t.codigo IN ('FAC','PED') AND NOT EXISTS (SELECT 1 FROM requisito_operacion x WHERE x.id_operacion=r.id_operacion AND x.id_tipo_documento=t.id_tipo_documento));
 ```
 
-Resultado PostgreSQL: [CSV](evidencias/sql/13.csv), 11 filas.
+Resultado PostgreSQL: [CSV](evidencias/sql/13.csv), 11 fila.
 
-Captura de RelaX: [árbol y resultado](evidencias/relax/13.png). Cotejo: 13: OK, 11 filas iguales a PostgreSQL.
+Captura de RelaX: [árbol y resultado](evidencias/relax/13.png). Cotejo: 13: OK, 11 fila iguales a PostgreSQL.
 
 ## Proyecto asignado: Agua
 
-Las tres consultas 09, 10 y 14, sus expresiones y árboles están en [agua/consultas.md](../agua/consultas.md). Se mantienen las evidencias de ejecución anterior. El contenedor de esta práctica todavía requiere incorporar el respaldo de las tablas de Agua para repetir esas consultas desde un clon limpio.
+Las tres consultas 09, 10 y 14, sus expresiones y árboles están en [agua/consultas.md](../agua/consultas.md). Se mantienen las evidencias de ejecución anterior. El contenedor reproduce las consultas originales a partir de los seis CSV exportados del almacén poblado, incluidos en [agua-datos.zip](agua-datos/agua-datos.zip). Resultados PostgreSQL de la ejecución desde un clon limpio: [sequía (27,531 fila)](evidencias/agua/09_sequia_zm.csv), [calidad (133 filas)](evidencias/agua/10_calidad_zm.csv) y [vecindad (326 filas)](evidencias/agua/14_vecinos_municipio.csv). Los conteos coinciden con la ejecución previa.
