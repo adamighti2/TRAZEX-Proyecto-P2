@@ -2,6 +2,8 @@ from pathlib import Path
 import os
 import csv
 import hashlib
+import zipfile
+import tempfile
 import psycopg
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -20,6 +22,19 @@ QUERIES=[
 ('14_vecinos_municipio',326,'¿Qué municipios comparten frontera?','π v.cve_mun,m.nom_mun,m.nom_ent,v.cve_vecino,n.nom_mun→vecino,n.nom_ent→entidad_vecino,v.frontera_km ((v ⋈ v.cve_mun=m.cve_mun m) ⋈ v.cve_vecino=n.cve_mun n)')
 ]
 def main():
+    global DATA
+    archive=DATA/'agua-datos.zip'
+    temp=None
+    if archive.exists():
+        temp=tempfile.TemporaryDirectory()
+        with zipfile.ZipFile(archive) as z:
+            names=set(z.namelist())
+            expected={t+'.csv' for t in TABLES}|{'SHA256SUMS.txt'}
+            if names!=expected:
+                raise RuntimeError('Unexpected ZIP members: '+str(names))
+            for name in expected:
+                (Path(temp.name)/name).write_bytes(z.read(name))
+        DATA=Path(temp.name)
     if not all((DATA/(t+'.csv')).exists() for t in TABLES):
         print('PENDIENTE AGUA: ejecutar exportar-agua.ps1 sobre la base anterior; no se inventan resultados.')
         if os.environ.get('P68_REQUIRE_AGUA')=='1':

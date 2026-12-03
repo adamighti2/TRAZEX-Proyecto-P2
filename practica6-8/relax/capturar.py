@@ -60,16 +60,19 @@ def main():
             page.wait_for_timeout(2500)
             if page.get_by_text('End tour',exact=True).count():
                 page.get_by_text('End tour',exact=True).click()
-            click_text(page,r'^Group Editor
+            click_text(page,r'^Group Editor$')
             edit(page,group)
-            click_text(page,r'\bpreview\b')
+            page.get_by_text(re.compile(r'^\s*preview\s*$',re.I)).filter(visible=True).last.click()
             click_text(page,r'Use group in editor')
             # Depending on the build, loading the group switches tabs automatically.
-            click_text(page,r'^Relational Algebra$')
+            tab=page.get_by_text('Relational Algebra',exact=True).filter(visible=True)
+            if tab.count():
+                tab.first.click()
         except Exception as e:
             page.screenshot(path=str(OUT/'error-grupo.png'),full_page=True)
             (OUT/'error-dom.html').write_text(page.content(),encoding='utf-8')
             (OUT/'error-grupo.txt').write_text(page.locator('body').inner_text()+'\n'+str(e),encoding='utf-8')
+            print(page.locator('body').inner_text()[-4000:],flush=True)
             raise
         for item in items:
             id=item['id']
@@ -78,59 +81,6 @@ def main():
             try:
                 edit(page,item['algebra'])
                 click_text(page,r'\bexecute query\b')
-                page.wait_for_timeout(700)
-                match=candidates(page,expected,len(header))
-                if not match:
-                    raise RuntimeError('No se encontro una tabla compatible con el resultado SQL.')
-                _,seen,table=match
-                page.screenshot(path=str(OUT/(id+'.png')),full_page=True)
-                # The older UI paginates large results. Capture and compare each additional page.
-                page_no=1
-                while seen!=expected:
-                    next_page=page.locator('.pagination:visible a:visible').filter(has_text=re.compile(r'^'+str(page_no+1)+r'$'))
-                    if not next_page.count():
-                        next_page=page.locator('.pagination:visible li:not(.disabled) a:visible').filter(has_text=re.compile(r'^(»|›|Next)$',re.I))
-                    if not next_page.count() or page_no>=10:
-                        raise RuntimeError('Faltan filas; no se encontró la página siguiente.')
-                    next_page.first.click()
-                    page.wait_for_timeout(400)
-                    match=candidates(page,expected,len(header))
-                    if not match:
-                        raise RuntimeError('La pagina siguiente no coincide.')
-                    _,rows,_=match
-                    seen+=rows;page_no+=1
-                    if seen-expected:
-                        raise RuntimeError('Filas repetidas o diferentes a SQL.')
-                    page.screenshot(path=str(OUT/(id+'-p'+str(page_no)+'.png')),full_page=True)
-                status.append(f'{id}: OK, {sum(seen.values())} filas iguales a PostgreSQL.')
-                print(status[-1],flush=True)
-            except Exception as e:
-                page.screenshot(path=str(OUT/('error-'+id+'.png')),full_page=True)
-                (OUT/('error-'+id+'.txt')).write_text(str(e)+'\n'+page.locator('body').inner_text(),encoding='utf-8')
-                status.append(f'{id}: PENDIENTE — {e}')
-                print(status[-1],flush=True)
-        browser.close()
-    (OUT/'comparacion.txt').write_text('\n'.join(status)+'\n',encoding='utf-8')
-    return 0 if all(': OK' in s for s in status) else 1
-if __name__=='__main__':
-    sys.exit(main())
-)
-            edit(page,group)
-            click_text(page,r'^Preview(?: group)?$')
-            click_text(page,r'Use group in editor')
-            # Depending on the build, loading the group switches tabs automatically.
-            click_text(page,r'^Relational Algebra$')
-        except Exception as e:
-            page.screenshot(path=str(OUT/'error-grupo.png'),full_page=True)
-            (OUT/'error-grupo.txt').write_text(page.locator('body').inner_text()+'\n'+str(e),encoding='utf-8')
-            raise
-        for item in items:
-            id=item['id']
-            with (ROOT/'evidencias'/'sql'/(id+'.csv')).open(encoding='utf-8',newline='') as f:
-                rd=csv.reader(f); header=next(rd); expected=counter(list(rd))
-            try:
-                edit(page,item['algebra'])
-                click_text(page,r'^Execute query$')
                 page.wait_for_timeout(700)
                 match=candidates(page,expected,len(header))
                 if not match:
