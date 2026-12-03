@@ -1,0 +1,204 @@
+
+01. ¿Cuál es el tipo documental con código FAC?
+Álgebra: sigma codigo = 'FAC' (tipo_documento)
+Columnas: ['id_tipo_documento', 'codigo', 'nombre', 'categoria_estructural']
+(1, 'FAC', 'Factura comercial', 'FACTURA')
+Total: 1 filas
+
+02. ¿Qué categorías documentales existen?
+Álgebra: pi categoria_estructural (tipo_documento)
+Columnas: ['categoria_estructural']
+('FACTURA',)
+('GENERICO',)
+('PEDIMENTO',)
+Total: 3 filas
+
+03. ¿Cuáles son los folios y destinos de las operaciones hacia Estados Unidos?
+Álgebra: pi folio, pais_destino (sigma pais_destino = 'US' (operacion))
+Columnas: ['folio', 'pais_destino']
+('TRX-P68-02', 'US')
+('TRX-P68-04', 'US')
+('TRX-P68-06', 'US')
+('TRX-P68-08', 'US')
+('TRX-P68-10', 'US')
+Total: 5 filas
+
+04. ¿Qué clientes tienen operaciones hacia México o Estados Unidos?
+Álgebra: (pi id_cliente (sigma pais_destino = 'MX' (operacion))) union (pi id_cliente (sigma pais_destino = 'US' (operacion)))
+Columnas: ['id_cliente']
+(6,)
+(14,)
+(12,)
+(11,)
+(8,)
+(13,)
+(9,)
+(7,)
+(10,)
+(1,)
+(5,)
+(4,)
+Total: 12 filas
+
+05. ¿Qué clientes todavía no tienen una operación?
+Álgebra: (pi id_cliente (cliente)) except (pi id_cliente (operacion))
+Columnas: ['id_cliente']
+(15,)
+(3,)
+(2,)
+Total: 3 filas
+
+06. ¿Qué clientes tienen teléfono registrado y una operación?
+Álgebra: (pi id_cliente (cliente_telefono)) intersect (pi id_cliente (operacion))
+Columnas: ['id_cliente']
+(11,)
+(9,)
+(5,)
+(4,)
+(10,)
+(6,)
+(14,)
+(13,)
+(7,)
+(12,)
+(8,)
+Total: 11 filas
+
+07. ¿Qué combinaciones hipotéticas hay entre los clientes Alfa y Beta y los tipos FAC y PED?
+Álgebra: (pi rfc (sigma rfc = 'DEM260101A01' or rfc = 'DEM260101B02' (cliente))) cross join (pi codigo (sigma codigo = 'FAC' or codigo = 'PED' (tipo_documento)))
+Columnas: ['rfc', 'codigo']
+('DEM260101A01', 'FAC')
+('DEM260101A01', 'PED')
+('DEM260101B02', 'FAC')
+('DEM260101B02', 'PED')
+Total: 4 filas
+
+08. ¿Quién es el cliente titular de cada operación?
+Álgebra: pi folio, razon_social ((pi id_cliente, razon_social (cliente)) join (pi id_cliente, folio (operacion)))
+Columnas: ['folio', 'razon_social']
+('TRX-P68-11', 'Cliente practica 11')
+('TRX-P68-08', 'Cliente practica 8')
+('TRX-P68-04', 'Cliente practica 4')
+('TRX-P68-01', 'Cliente practica 1')
+('TRX-P68-02', 'Cliente practica 2')
+('TRX-P68-05', 'Cliente practica 5')
+('TRX-P68-03', 'Cliente practica 3')
+('TRX-P68-06', 'Cliente practica 6')
+('TRX-P68-10', 'Cliente practica 10')
+('TRX-DEMO-001', 'Cliente demostración Alfa')
+('TRX-P68-09', 'Cliente practica 9')
+('TRX-P68-07', 'Cliente practica 7')
+Total: 12 filas
+
+09. ¿Qué partidas de al menos 50 unidades pertenecen a cada folio?
+Álgebra: pi operacion.folio, partida.descripcion (operacion join operacion.id_operacion = partida.id_operacion and partida.cantidad >= 50 (partida))
+Columnas: ['folio', 'descripcion']
+('TRX-P68-10', 'Mercancia ficticia 10')
+('TRX-P68-11', 'Mercancia ficticia 11')
+('TRX-P68-08', 'Mercancia ficticia 8')
+('TRX-P68-07', 'Mercancia ficticia 7')
+('TRX-P68-05', 'Mercancia ficticia 5')
+('TRX-P68-09', 'Mercancia ficticia 9')
+('TRX-P68-06', 'Mercancia ficticia 6')
+Total: 7 filas
+
+10. ¿Qué folios tiene cada cliente, incluidos los que no tienen operaciones?
+Álgebra: pi rfc, folio ((pi id_cliente, rfc (cliente)) left outer join (pi id_cliente, folio (operacion)))
+Columnas: ['rfc', 'folio']
+('DEM260101C03', None)
+('PRA261201004', 'TRX-P68-04')
+('PRA261201009', 'TRX-P68-09')
+('PRA261201008', 'TRX-P68-08')
+('PRA261201007', 'TRX-P68-07')
+('PRA261201002', 'TRX-P68-02')
+('PRA261201006', 'TRX-P68-06')
+('DEM260101A01', 'TRX-DEMO-001')
+('DEM260101B02', None)
+('PRA261201011', 'TRX-P68-11')
+('PRA261201001', 'TRX-P68-01')
+('PRA261201012', None)
+('PRA261201010', 'TRX-P68-10')
+('PRA261201003', 'TRX-P68-03')
+('PRA261201005', 'TRX-P68-05')
+Total: 15 filas
+
+11. ¿Cuántas operaciones hay por país de destino?
+Álgebra: gamma pais_destino; count(*)->total (operacion)
+Columnas: ['pais_destino', 'total']
+('US', 5)
+('MX', 7)
+Total: 2 filas
+
+12. ¿Cuántas unidades se registraron por unidad comercial?
+Álgebra: gamma unidad_comercial; sum(cantidad)->unidades (partida)
+Columnas: ['unidad_comercial', 'unidades']
+('PIEZA', Decimal('680.0000'))
+Total: 1 filas
+
+13. ¿Qué operaciones requieren todos los tipos FAC y PED?
+Álgebra: (pi id_operacion, id_tipo_documento (requisito_operacion)) / (pi id_tipo_documento (sigma codigo = 'FAC' or codigo = 'PED' (tipo_documento)))
+Columnas: ['id_operacion']
+(1,)
+(2,)
+(3,)
+(4,)
+(5,)
+(6,)
+(7,)
+(8,)
+(9,)
+(10,)
+(11,)
+Total: 11 filas
+
+14. ¿Qué tipos documentales se usan en requisitos y cuáles aún no se utilizan?
+Álgebra: pi codigo, id_requisito ((pi id_tipo_documento, codigo (tipo_documento)) left outer join (pi id_tipo_documento, id_requisito (requisito_operacion)))
+Columnas: ['codigo', 'id_requisito']
+('P68T1', None)
+('P68T2', None)
+('FAC', 16)
+('FAC', 6)
+('FAC', 18)
+('P68T4', None)
+('FAC', 20)
+('PED', 5)
+('PED', 11)
+('FAC', 1)
+('PED', 23)
+('P68T6', None)
+('FAC', 10)
+('PED', 15)
+('PED', 13)
+('PED', 21)
+('PED', 2)
+('FAC', 22)
+('FAC', 8)
+('PED', 19)
+('FAC', 24)
+('FAC', 4)
+('P68T5', None)
+('FAC', 12)
+('P68T3', None)
+('FAC', 14)
+('P68T7', None)
+('PED', 7)
+('EMP', 3)
+('PED', 9)
+('PED', 17)
+Total: 31 filas
+
+15. ¿Cuántos embarques existen por modalidad de transporte?
+Álgebra: gamma modalidad; count(*)->total (embarque)
+Columnas: ['modalidad', 'total']
+('TERRESTRE', 11)
+Total: 1 filas
+
+16. ¿Qué operaciones tienen incidencias de severidad alta?
+Álgebra: pi id_operacion (sigma severidad = 'ALTA' (incidencia))
+Columnas: ['id_operacion']
+(3,)
+(5,)
+(7,)
+(9,)
+(11,)
+Total: 5 filas

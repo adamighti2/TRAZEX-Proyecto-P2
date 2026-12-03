@@ -18,7 +18,7 @@ SQL:
 SELECT DISTINCT t.codigo,r.id_requisito FROM tipo_documento t LEFT JOIN requisito_operacion r USING(id_tipo_documento);
 ```
 
-Resultado PostgreSQL: [CSV](../evidencias/sql/14.csv) (se genera al ejecutar Docker; para el documento principal, la ruta es evidencias/sql/14.csv).
+Resultado PostgreSQL: [CSV](../evidencias/sql/14.csv), 31 filas.
 
 Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 14.png en evidencias/relax/.
 
@@ -38,7 +38,7 @@ SQL:
 SELECT modalidad,COUNT(*) AS total FROM embarque GROUP BY modalidad;
 ```
 
-Resultado PostgreSQL: [CSV](../evidencias/sql/15.csv) (se genera al ejecutar Docker; para el documento principal, la ruta es evidencias/sql/15.csv).
+Resultado PostgreSQL: [CSV](../evidencias/sql/15.csv), 1 filas.
 
 Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 15.png en evidencias/relax/.
 
@@ -58,7 +58,7 @@ SQL:
 SELECT DISTINCT id_operacion FROM incidencia WHERE severidad='ALTA';
 ```
 
-Resultado PostgreSQL: [CSV](../evidencias/sql/16.csv) (se genera al ejecutar Docker; para el documento principal, la ruta es evidencias/sql/16.csv).
+Resultado PostgreSQL: [CSV](../evidencias/sql/16.csv), 5 filas.
 
 Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 16.png en evidencias/relax/.
 

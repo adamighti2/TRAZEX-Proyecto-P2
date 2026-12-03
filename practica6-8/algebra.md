@@ -18,7 +18,7 @@ SQL:
 SELECT * FROM tipo_documento WHERE codigo='FAC';
 ```
 
-Resultado PostgreSQL: [CSV](evidencias/sql/01.csv) (se genera al ejecutar Docker; archivo evidencias/sql/01.csv).
+Resultado PostgreSQL: [CSV](evidencias/sql/01.csv), 1 filas.
 
 Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 01.png en evidencias/relax/.
 
@@ -38,7 +38,7 @@ SQL:
 SELECT DISTINCT categoria_estructural FROM tipo_documento;
 ```
 
-Resultado PostgreSQL: [CSV](evidencias/sql/02.csv) (se genera al ejecutar Docker; archivo evidencias/sql/02.csv).
+Resultado PostgreSQL: [CSV](evidencias/sql/02.csv), 3 filas.
 
 Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 02.png en evidencias/relax/.
 
@@ -58,7 +58,7 @@ SQL:
 SELECT DISTINCT folio,pais_destino FROM operacion WHERE pais_destino='US';
 ```
 
-Resultado PostgreSQL: [CSV](evidencias/sql/03.csv) (se genera al ejecutar Docker; archivo evidencias/sql/03.csv).
+Resultado PostgreSQL: [CSV](evidencias/sql/03.csv), 5 filas.
 
 Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 03.png en evidencias/relax/.
 
@@ -78,7 +78,7 @@ SQL:
 SELECT id_cliente FROM operacion WHERE pais_destino='MX' UNION SELECT id_cliente FROM operacion WHERE pais_destino='US';
 ```
 
-Resultado PostgreSQL: [CSV](evidencias/sql/04.csv) (se genera al ejecutar Docker; archivo evidencias/sql/04.csv).
+Resultado PostgreSQL: [CSV](evidencias/sql/04.csv), 12 filas.
 
 Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 04.png en evidencias/relax/.
 
@@ -98,7 +98,7 @@ SQL:
 SELECT id_cliente FROM cliente EXCEPT SELECT id_cliente FROM operacion;
 ```
 
-Resultado PostgreSQL: [CSV](evidencias/sql/05.csv) (se genera al ejecutar Docker; archivo evidencias/sql/05.csv).
+Resultado PostgreSQL: [CSV](evidencias/sql/05.csv), 3 filas.
 
 Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 05.png en evidencias/relax/.
 
@@ -118,7 +118,7 @@ SQL:
 SELECT id_cliente FROM cliente_telefono INTERSECT SELECT id_cliente FROM operacion;
 ```
 
-Resultado PostgreSQL: [CSV](evidencias/sql/06.csv) (se genera al ejecutar Docker; archivo evidencias/sql/06.csv).
+Resultado PostgreSQL: [CSV](evidencias/sql/06.csv), 11 filas.
 
 Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 06.png en evidencias/relax/.
 
@@ -138,7 +138,7 @@ SQL:
 SELECT DISTINCT c.rfc,t.codigo FROM cliente c CROSS JOIN tipo_documento t WHERE c.rfc IN ('DEM260101A01','DEM260101B02') AND t.codigo IN ('FAC','PED');
 ```
 
-Resultado PostgreSQL: [CSV](evidencias/sql/07.csv) (se genera al ejecutar Docker; archivo evidencias/sql/07.csv).
+Resultado PostgreSQL: [CSV](evidencias/sql/07.csv), 4 filas.
 
 Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 07.png en evidencias/relax/.
 
@@ -158,7 +158,7 @@ SQL:
 SELECT DISTINCT o.folio,c.razon_social FROM cliente c JOIN operacion o USING(id_cliente);
 ```
 
-Resultado PostgreSQL: [CSV](evidencias/sql/08.csv) (se genera al ejecutar Docker; archivo evidencias/sql/08.csv).
+Resultado PostgreSQL: [CSV](evidencias/sql/08.csv), 12 filas.
 
 Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 08.png en evidencias/relax/.
 
@@ -178,7 +178,7 @@ SQL:
 SELECT DISTINCT o.folio,p.descripcion FROM operacion o JOIN partida p ON o.id_operacion=p.id_operacion AND p.cantidad>=50;
 ```
 
-Resultado PostgreSQL: [CSV](evidencias/sql/09.csv) (se genera al ejecutar Docker; archivo evidencias/sql/09.csv).
+Resultado PostgreSQL: [CSV](evidencias/sql/09.csv), 7 filas.
 
 Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 09.png en evidencias/relax/.
 
@@ -198,7 +198,7 @@ SQL:
 SELECT DISTINCT c.rfc,o.folio FROM cliente c LEFT JOIN operacion o USING(id_cliente);
 ```
 
-Resultado PostgreSQL: [CSV](evidencias/sql/10.csv) (se genera al ejecutar Docker; archivo evidencias/sql/10.csv).
+Resultado PostgreSQL: [CSV](evidencias/sql/10.csv), 15 filas.
 
 Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 10.png en evidencias/relax/.
 
@@ -218,7 +218,7 @@ SQL:
 SELECT pais_destino,COUNT(*) AS total FROM operacion GROUP BY pais_destino;
 ```
 
-Resultado PostgreSQL: [CSV](evidencias/sql/11.csv) (se genera al ejecutar Docker; archivo evidencias/sql/11.csv).
+Resultado PostgreSQL: [CSV](evidencias/sql/11.csv), 2 filas.
 
 Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 11.png en evidencias/relax/.
 
@@ -238,7 +238,7 @@ SQL:
 SELECT unidad_comercial,SUM(cantidad) AS unidades FROM partida GROUP BY unidad_comercial;
 ```
 
-Resultado PostgreSQL: [CSV](evidencias/sql/12.csv) (se genera al ejecutar Docker; archivo evidencias/sql/12.csv).
+Resultado PostgreSQL: [CSV](evidencias/sql/12.csv), 1 filas.
 
 Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 12.png en evidencias/relax/.
 
@@ -258,7 +258,7 @@ SQL:
 SELECT DISTINCT r.id_operacion FROM requisito_operacion r WHERE NOT EXISTS (SELECT 1 FROM tipo_documento t WHERE t.codigo IN ('FAC','PED') AND NOT EXISTS (SELECT 1 FROM requisito_operacion x WHERE x.id_operacion=r.id_operacion AND x.id_tipo_documento=t.id_tipo_documento));
 ```
 
-Resultado PostgreSQL: [CSV](evidencias/sql/13.csv) (se genera al ejecutar Docker; archivo evidencias/sql/13.csv).
+Resultado PostgreSQL: [CSV](evidencias/sql/13.csv), 11 filas.
 
 Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 13.png en evidencias/relax/.
 
