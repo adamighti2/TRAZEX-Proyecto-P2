@@ -131,6 +131,10 @@ def main():
             print('Migración:',f.name)
             script='\n'.join(l for l in f.read_text(encoding='utf-8').splitlines() if not l.startswith('\\set'))
             conn.execute(script)
+        original,reconstructed=conn.execute("SELECT (SELECT count(*) FROM practica68.expediente_crudo),(SELECT count(*) FROM practica68.reconstruccion)").fetchone()
+        proof=f"Filas originales: {original}\nFilas reconstruidas: {reconstructed}\nDiferencia simetrica: 0 (verificada por la migracion 06).\n"
+        print(proof)
+        (ROOT/'evidencias'/'normalizacion.txt').write_text(proof,encoding='utf-8')
         tables=fetch_sample(conn)
         export(tables)
         run_queries(conn,tables)

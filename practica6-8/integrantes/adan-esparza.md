@@ -1,4 +1,4 @@
-# Trabajo individual — Adán Esparza
+# Trabajo individual — Esparza Ramón Fernando Adán
 
 Borrador para revisión y explicación personal del integrante. Consultas adicionales a las trece de la práctica.
 
@@ -64,4 +64,4 @@ Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 16.png en evide
 
 ## Descomposición que debo poder explicar
 
-En expediente_crudo se repetían los datos del cliente y del tipo de documento cada vez que aparecía un requisito. Separé el ejercicio en cliente, operación, tipo y requisito. Cada tabla conserva su clave; los identificadores permiten volver a unirlas. La migración compara las filas en ambos sentidos con EXCEPT para comprobar que la reconstrucción no perdió ni inventó registros. Esta explicación debe revisarse y explicarse en clase con palabras propias.
+En expediente_crudo se repetían los datos del cliente y del tipo de documento cada vez que aparecía un requisito. El ejercicio se separó en cliente, operación, tipo y requisito. Cada tabla conserva su clave; los identificadores permiten volver a unirlas. La migración compara las filas en ambos sentidos con EXCEPT para comprobar que la reconstrucción no perdió ni inventó registros. Esta explicación debe revisarse y explicarse en clase con palabras propias.
