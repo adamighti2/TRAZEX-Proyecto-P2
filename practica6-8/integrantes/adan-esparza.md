@@ -20,7 +20,7 @@ SELECT DISTINCT t.codigo,r.id_requisito FROM tipo_documento t LEFT JOIN requisit
 
 Resultado PostgreSQL: [CSV](../evidencias/sql/14.csv), 31 filas.
 
-Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 14.png en evidencias/relax/.
+Captura de RelaX: [árbol y resultado](../evidencias/relax/14.png). Cotejo: 14: OK, 31 filas iguales a PostgreSQL.
 
 ## 15. ¿Cuántos embarques existen por modalidad de transporte?
 
@@ -40,7 +40,7 @@ SELECT modalidad,COUNT(*) AS total FROM embarque GROUP BY modalidad;
 
 Resultado PostgreSQL: [CSV](../evidencias/sql/15.csv), 1 filas.
 
-Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 15.png en evidencias/relax/.
+Captura de RelaX: [árbol y resultado](../evidencias/relax/15.png). Cotejo: 15: OK, 1 filas iguales a PostgreSQL.
 
 ## 16. ¿Qué operaciones tienen incidencias de severidad alta?
 
@@ -60,7 +60,7 @@ SELECT DISTINCT id_operacion FROM incidencia WHERE severidad='ALTA';
 
 Resultado PostgreSQL: [CSV](../evidencias/sql/16.csv), 5 filas.
 
-Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 16.png en evidencias/relax/.
+Captura de RelaX: [árbol y resultado](../evidencias/relax/16.png). Cotejo: 16: OK, 5 filas iguales a PostgreSQL.
 
 ## Descomposición que debo poder explicar
 

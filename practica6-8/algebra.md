@@ -20,7 +20,7 @@ SELECT * FROM tipo_documento WHERE codigo='FAC';
 
 Resultado PostgreSQL: [CSV](evidencias/sql/01.csv), 1 filas.
 
-Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 01.png en evidencias/relax/.
+Captura de RelaX: [árbol y resultado](evidencias/relax/01.png). Cotejo: 01: OK, 1 filas iguales a PostgreSQL.
 
 ## 02. ¿Qué categorías documentales existen?
 
@@ -40,7 +40,7 @@ SELECT DISTINCT categoria_estructural FROM tipo_documento;
 
 Resultado PostgreSQL: [CSV](evidencias/sql/02.csv), 3 filas.
 
-Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 02.png en evidencias/relax/.
+Captura de RelaX: [árbol y resultado](evidencias/relax/02.png). Cotejo: 02: OK, 3 filas iguales a PostgreSQL.
 
 ## 03. ¿Cuáles son los folios y destinos de las operaciones hacia Estados Unidos?
 
@@ -60,7 +60,7 @@ SELECT DISTINCT folio,pais_destino FROM operacion WHERE pais_destino='US';
 
 Resultado PostgreSQL: [CSV](evidencias/sql/03.csv), 5 filas.
 
-Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 03.png en evidencias/relax/.
+Captura de RelaX: [árbol y resultado](evidencias/relax/03.png). Cotejo: 03: OK, 5 filas iguales a PostgreSQL.
 
 ## 04. ¿Qué clientes tienen operaciones hacia México o Estados Unidos?
 
@@ -80,7 +80,7 @@ SELECT id_cliente FROM operacion WHERE pais_destino='MX' UNION SELECT id_cliente
 
 Resultado PostgreSQL: [CSV](evidencias/sql/04.csv), 12 filas.
 
-Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 04.png en evidencias/relax/.
+Captura de RelaX: [árbol y resultado](evidencias/relax/04.png). Cotejo: 04: OK, 12 filas iguales a PostgreSQL.
 
 ## 05. ¿Qué clientes todavía no tienen una operación?
 
@@ -100,7 +100,7 @@ SELECT id_cliente FROM cliente EXCEPT SELECT id_cliente FROM operacion;
 
 Resultado PostgreSQL: [CSV](evidencias/sql/05.csv), 3 filas.
 
-Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 05.png en evidencias/relax/.
+Captura de RelaX: [árbol y resultado](evidencias/relax/05.png). Cotejo: 05: OK, 3 filas iguales a PostgreSQL.
 
 ## 06. ¿Qué clientes tienen teléfono registrado y una operación?
 
@@ -120,7 +120,7 @@ SELECT id_cliente FROM cliente_telefono INTERSECT SELECT id_cliente FROM operaci
 
 Resultado PostgreSQL: [CSV](evidencias/sql/06.csv), 11 filas.
 
-Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 06.png en evidencias/relax/.
+Captura de RelaX: [árbol y resultado](evidencias/relax/06.png). Cotejo: 06: OK, 11 filas iguales a PostgreSQL.
 
 ## 07. ¿Qué combinaciones hipotéticas hay entre los clientes Alfa y Beta y los tipos FAC y PED?
 
@@ -140,7 +140,7 @@ SELECT DISTINCT c.rfc,t.codigo FROM cliente c CROSS JOIN tipo_documento t WHERE 
 
 Resultado PostgreSQL: [CSV](evidencias/sql/07.csv), 4 filas.
 
-Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 07.png en evidencias/relax/.
+Captura de RelaX: [árbol y resultado](evidencias/relax/07.png). Cotejo: 07: OK, 4 filas iguales a PostgreSQL.
 
 ## 08. ¿Quién es el cliente titular de cada operación?
 
@@ -160,7 +160,7 @@ SELECT DISTINCT o.folio,c.razon_social FROM cliente c JOIN operacion o USING(id_
 
 Resultado PostgreSQL: [CSV](evidencias/sql/08.csv), 12 filas.
 
-Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 08.png en evidencias/relax/.
+Captura de RelaX: [árbol y resultado](evidencias/relax/08.png). Cotejo: 08: OK, 12 filas iguales a PostgreSQL.
 
 ## 09. ¿Qué partidas de al menos 50 unidades pertenecen a cada folio?
 
@@ -180,7 +180,7 @@ SELECT DISTINCT o.folio,p.descripcion FROM operacion o JOIN partida p ON o.id_op
 
 Resultado PostgreSQL: [CSV](evidencias/sql/09.csv), 7 filas.
 
-Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 09.png en evidencias/relax/.
+Captura de RelaX: [árbol y resultado](evidencias/relax/09.png). Cotejo: 09: OK, 7 filas iguales a PostgreSQL.
 
 ## 10. ¿Qué folios tiene cada cliente, incluidos los que no tienen operaciones?
 
@@ -200,7 +200,7 @@ SELECT DISTINCT c.rfc,o.folio FROM cliente c LEFT JOIN operacion o USING(id_clie
 
 Resultado PostgreSQL: [CSV](evidencias/sql/10.csv), 15 filas.
 
-Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 10.png en evidencias/relax/.
+Captura de RelaX: [árbol y resultado](evidencias/relax/10.png). Cotejo: 10: OK, 15 filas iguales a PostgreSQL.
 
 ## 11. ¿Cuántas operaciones hay por país de destino?
 
@@ -220,7 +220,7 @@ SELECT pais_destino,COUNT(*) AS total FROM operacion GROUP BY pais_destino;
 
 Resultado PostgreSQL: [CSV](evidencias/sql/11.csv), 2 filas.
 
-Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 11.png en evidencias/relax/.
+Captura de RelaX: [árbol y resultado](evidencias/relax/11.png). Cotejo: 11: OK, 2 filas iguales a PostgreSQL.
 
 ## 12. ¿Cuántas unidades se registraron por unidad comercial?
 
@@ -240,7 +240,7 @@ SELECT unidad_comercial,SUM(cantidad) AS unidades FROM partida GROUP BY unidad_c
 
 Resultado PostgreSQL: [CSV](evidencias/sql/12.csv), 1 filas.
 
-Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 12.png en evidencias/relax/.
+Captura de RelaX: [árbol y resultado](evidencias/relax/12.png). Cotejo: 12: OK, 1 filas iguales a PostgreSQL.
 
 ## 13. ¿Qué operaciones requieren todos los tipos FAC y PED?
 
@@ -260,7 +260,7 @@ SELECT DISTINCT r.id_operacion FROM requisito_operacion r WHERE NOT EXISTS (SELE
 
 Resultado PostgreSQL: [CSV](evidencias/sql/13.csv), 11 filas.
 
-Captura de RelaX: pendiente de ejecución y cotejo. Guardar como 13.png en evidencias/relax/.
+Captura de RelaX: [árbol y resultado](evidencias/relax/13.png). Cotejo: 13: OK, 11 filas iguales a PostgreSQL.
 
 ## Proyecto asignado: Agua
 
