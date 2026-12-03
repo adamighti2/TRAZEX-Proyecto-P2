@@ -1,0 +1,311 @@
+group: TRAZEX practica 6-8
+
+cliente = {
+id_cliente:number, rfc:string, razon_social:string, correo:string, activo:boolean
+1, 'DEM260101A01', 'Cliente demostración Alfa', 'alfa@example.invalid', true
+2, 'DEM260101B02', 'Cliente demostración Beta', 'beta@example.invalid', true
+3, 'DEM260101C03', 'Cliente demostración Gamma', 'gamma@example.invalid', true
+4, 'PRA261201001', 'Cliente practica 1', 'cliente1@example.invalid', true
+5, 'PRA261201002', 'Cliente practica 2', 'cliente2@example.invalid', true
+6, 'PRA261201003', 'Cliente practica 3', 'cliente3@example.invalid', true
+7, 'PRA261201004', 'Cliente practica 4', 'cliente4@example.invalid', true
+8, 'PRA261201005', 'Cliente practica 5', 'cliente5@example.invalid', true
+9, 'PRA261201006', 'Cliente practica 6', 'cliente6@example.invalid', true
+10, 'PRA261201007', 'Cliente practica 7', 'cliente7@example.invalid', true
+11, 'PRA261201008', 'Cliente practica 8', 'cliente8@example.invalid', true
+12, 'PRA261201009', 'Cliente practica 9', 'cliente9@example.invalid', true
+13, 'PRA261201010', 'Cliente practica 10', 'cliente10@example.invalid', true
+14, 'PRA261201011', 'Cliente practica 11', 'cliente11@example.invalid', true
+15, 'PRA261201012', 'Cliente practica 12', 'cliente12@example.invalid', true
+}
+
+cliente_telefono = {
+id_cliente:number, telefono:string
+4, '5500000001'
+5, '5500000002'
+6, '5500000003'
+7, '5500000004'
+8, '5500000005'
+9, '5500000006'
+10, '5500000007'
+11, '5500000008'
+12, '5500000009'
+13, '5500000010'
+14, '5500000011'
+}
+
+documento = {
+id_documento:number, titulo:string, referencia_externa:string, creado_en:string, id_requisito:number
+1, 'Documento FAC 1', null, '2026-12-03 05:20:34.055840+00:00', 4
+2, 'Documento PED 1', null, '2026-12-03 05:20:34.055840+00:00', 5
+3, 'Documento FAC 2', null, '2026-12-03 05:20:34.055840+00:00', 6
+4, 'Documento PED 2', null, '2026-12-03 05:20:34.055840+00:00', 7
+5, 'Documento FAC 3', null, '2026-12-03 05:20:34.055840+00:00', 8
+6, 'Documento PED 3', null, '2026-12-03 05:20:34.055840+00:00', 9
+7, 'Documento FAC 4', null, '2026-12-03 05:20:34.055840+00:00', 10
+8, 'Documento PED 4', null, '2026-12-03 05:20:34.055840+00:00', 11
+9, 'Documento FAC 5', null, '2026-12-03 05:20:34.055840+00:00', 12
+10, 'Documento PED 5', null, '2026-12-03 05:20:34.055840+00:00', 13
+11, 'Documento FAC 6', null, '2026-12-03 05:20:34.055840+00:00', 14
+12, 'Documento PED 6', null, '2026-12-03 05:20:34.055840+00:00', 15
+13, 'Documento FAC 7', null, '2026-12-03 05:20:34.055840+00:00', 16
+14, 'Documento PED 7', null, '2026-12-03 05:20:34.055840+00:00', 17
+15, 'Documento FAC 8', null, '2026-12-03 05:20:34.055840+00:00', 18
+16, 'Documento PED 8', null, '2026-12-03 05:20:34.055840+00:00', 19
+17, 'Documento FAC 9', null, '2026-12-03 05:20:34.055840+00:00', 20
+18, 'Documento PED 9', null, '2026-12-03 05:20:34.055840+00:00', 21
+19, 'Documento FAC 10', null, '2026-12-03 05:20:34.055840+00:00', 22
+20, 'Documento PED 10', null, '2026-12-03 05:20:34.055840+00:00', 23
+21, 'Documento FAC 11', null, '2026-12-03 05:20:34.055840+00:00', 24
+}
+
+embarque = {
+id_embarque:number, referencia:string, modalidad:string, transportista:string, salida_prevista:string, llegada_prevista:string, llegada_real:string, estado:string, id_operacion:number
+1, 'EM-P68-1', 'TERRESTRE', 'Transportista ficticio', null, null, null, 'PLANIFICADO', 2
+2, 'EM-P68-2', 'TERRESTRE', 'Transportista ficticio', null, null, null, 'PLANIFICADO', 3
+3, 'EM-P68-3', 'TERRESTRE', 'Transportista ficticio', null, null, null, 'PLANIFICADO', 4
+4, 'EM-P68-4', 'TERRESTRE', 'Transportista ficticio', null, null, null, 'PLANIFICADO', 5
+5, 'EM-P68-5', 'TERRESTRE', 'Transportista ficticio', null, null, null, 'PLANIFICADO', 6
+6, 'EM-P68-6', 'TERRESTRE', 'Transportista ficticio', null, null, null, 'PLANIFICADO', 7
+7, 'EM-P68-7', 'TERRESTRE', 'Transportista ficticio', null, null, null, 'PLANIFICADO', 8
+8, 'EM-P68-8', 'TERRESTRE', 'Transportista ficticio', null, null, null, 'PLANIFICADO', 9
+9, 'EM-P68-9', 'TERRESTRE', 'Transportista ficticio', null, null, null, 'PLANIFICADO', 10
+10, 'EM-P68-10', 'TERRESTRE', 'Transportista ficticio', null, null, null, 'PLANIFICADO', 11
+11, 'EM-P68-11', 'TERRESTRE', 'Transportista ficticio', null, null, null, 'PLANIFICADO', 12
+}
+
+empleado = {
+id_empleado:number, numero_empleado:string, nombre:string, correo_laboral:string, puesto:string, activo:boolean, supervisor_id_empleado:number
+1, 'E001', 'Ejecutivo demostración', 'ejecutivo@example.invalid', 'Ejecutivo', true, null
+2, 'E002', 'Validador demostración', 'validador@example.invalid', 'Validador', true, null
+3, 'P68E1', 'Empleado practica 1', 'p68e1@example.invalid', 'Ejecutivo', true, null
+4, 'P68E2', 'Empleado practica 2', 'p68e2@example.invalid', 'Ejecutivo', true, null
+5, 'P68E3', 'Empleado practica 3', 'p68e3@example.invalid', 'Ejecutivo', true, null
+6, 'P68E4', 'Empleado practica 4', 'p68e4@example.invalid', 'Ejecutivo', true, null
+7, 'P68E5', 'Empleado practica 5', 'p68e5@example.invalid', 'Ejecutivo', true, null
+8, 'P68E6', 'Empleado practica 6', 'p68e6@example.invalid', 'Ejecutivo', true, null
+9, 'P68E7', 'Empleado practica 7', 'p68e7@example.invalid', 'Ejecutivo', true, null
+10, 'P68E8', 'Empleado practica 8', 'p68e8@example.invalid', 'Ejecutivo', true, null
+11, 'P68E9', 'Empleado practica 9', 'p68e9@example.invalid', 'Ejecutivo', true, null
+12, 'P68E10', 'Empleado practica 10', 'p68e10@example.invalid', 'Ejecutivo', true, null
+13, 'P68E11', 'Empleado practica 11', 'p68e11@example.invalid', 'Ejecutivo', true, null
+}
+
+evento_operacion = {
+id_operacion:number, secuencia:number, tipo_evento:string, ocurrido_en:string, estado_resultante:string, descripcion:string, actor_id_empleado:number
+1, 1, 'APERTURA', '2026-12-03 05:20:31.428027+00:00', 'EN_GESTION', 'Apertura con requisitos materializados', 1
+2, 1, 'APERTURA', '2026-12-03 05:20:34.055840+00:00', 'EN_GESTION', 'Apertura con requisitos materializados', 3
+3, 1, 'APERTURA', '2026-12-03 05:20:34.055840+00:00', 'EN_GESTION', 'Apertura con requisitos materializados', 4
+4, 1, 'APERTURA', '2026-12-03 05:20:34.055840+00:00', 'EN_GESTION', 'Apertura con requisitos materializados', 5
+5, 1, 'APERTURA', '2026-12-03 05:20:34.055840+00:00', 'EN_GESTION', 'Apertura con requisitos materializados', 6
+6, 1, 'APERTURA', '2026-12-03 05:20:34.055840+00:00', 'EN_GESTION', 'Apertura con requisitos materializados', 7
+7, 1, 'APERTURA', '2026-12-03 05:20:34.055840+00:00', 'EN_GESTION', 'Apertura con requisitos materializados', 8
+8, 1, 'APERTURA', '2026-12-03 05:20:34.055840+00:00', 'EN_GESTION', 'Apertura con requisitos materializados', 9
+9, 1, 'APERTURA', '2026-12-03 05:20:34.055840+00:00', 'EN_GESTION', 'Apertura con requisitos materializados', 10
+10, 1, 'APERTURA', '2026-12-03 05:20:34.055840+00:00', 'EN_GESTION', 'Apertura con requisitos materializados', 11
+11, 1, 'APERTURA', '2026-12-03 05:20:34.055840+00:00', 'EN_GESTION', 'Apertura con requisitos materializados', 12
+12, 1, 'APERTURA', '2026-12-03 05:20:34.055840+00:00', 'EN_GESTION', 'Apertura con requisitos materializados', 13
+}
+
+factura_comercial = {
+id_documento:number, num_version:number, numero_factura:string, fecha_factura:date, emisor:string, total_declarado:number, moneda:string
+1, 1, 'F-P68-1', 2026-11-01, 'Emisor ficticio', 100.00, 'USD'
+3, 1, 'F-P68-2', 2026-11-01, 'Emisor ficticio', 200.00, 'USD'
+5, 1, 'F-P68-3', 2026-11-01, 'Emisor ficticio', 300.00, 'USD'
+7, 1, 'F-P68-4', 2026-11-01, 'Emisor ficticio', 400.00, 'USD'
+9, 1, 'F-P68-5', 2026-11-01, 'Emisor ficticio', 500.00, 'USD'
+11, 1, 'F-P68-6', 2026-11-01, 'Emisor ficticio', 600.00, 'USD'
+13, 1, 'F-P68-7', 2026-11-01, 'Emisor ficticio', 700.00, 'USD'
+15, 1, 'F-P68-8', 2026-11-01, 'Emisor ficticio', 800.00, 'USD'
+17, 1, 'F-P68-9', 2026-11-01, 'Emisor ficticio', 900.00, 'USD'
+19, 1, 'F-P68-10', 2026-11-01, 'Emisor ficticio', 1000.00, 'USD'
+21, 1, 'F-P68-11', 2026-11-01, 'Emisor ficticio', 1100.00, 'USD'
+}
+
+incidencia = {
+id_incidencia:number, descripcion:string, severidad:string, bloqueante:boolean, reportada_en:string, resuelta_en:string, resolucion:string, estado:string, id_operacion:number
+1, 'Incidencia de prueba 1', 'BAJA', false, '2026-12-03 05:20:34.055840+00:00', null, null, 'ABIERTA', 2
+2, 'Incidencia de prueba 2', 'ALTA', false, '2026-12-03 05:20:34.055840+00:00', null, null, 'ABIERTA', 3
+3, 'Incidencia de prueba 3', 'BAJA', false, '2026-12-03 05:20:34.055840+00:00', null, null, 'ABIERTA', 4
+4, 'Incidencia de prueba 4', 'ALTA', false, '2026-12-03 05:20:34.055840+00:00', null, null, 'ABIERTA', 5
+5, 'Incidencia de prueba 5', 'BAJA', false, '2026-12-03 05:20:34.055840+00:00', null, null, 'ABIERTA', 6
+6, 'Incidencia de prueba 6', 'ALTA', false, '2026-12-03 05:20:34.055840+00:00', null, null, 'ABIERTA', 7
+7, 'Incidencia de prueba 7', 'BAJA', false, '2026-12-03 05:20:34.055840+00:00', null, null, 'ABIERTA', 8
+8, 'Incidencia de prueba 8', 'ALTA', false, '2026-12-03 05:20:34.055840+00:00', null, null, 'ABIERTA', 9
+9, 'Incidencia de prueba 9', 'BAJA', false, '2026-12-03 05:20:34.055840+00:00', null, null, 'ABIERTA', 10
+10, 'Incidencia de prueba 10', 'ALTA', false, '2026-12-03 05:20:34.055840+00:00', null, null, 'ABIERTA', 11
+11, 'Incidencia de prueba 11', 'BAJA', false, '2026-12-03 05:20:34.055840+00:00', null, null, 'ABIERTA', 12
+}
+
+operacion = {
+id_operacion:number, folio:string, abierta_en:string, fecha_objetivo:date, aduana_referencia:string, pais_destino:string, estado:string, id_cliente:number, responsable_id_empleado:number, id_politica:number
+1, 'TRX-DEMO-001', '2026-12-03 05:20:31.428027+00:00', null, null, 'MX', 'EN_GESTION', 1, 1, 1
+2, 'TRX-P68-01', '2026-12-03 05:20:34.055840+00:00', null, null, 'MX', 'EN_GESTION', 4, 3, 2
+3, 'TRX-P68-02', '2026-12-03 05:20:34.055840+00:00', null, null, 'US', 'EN_GESTION', 5, 4, 3
+4, 'TRX-P68-03', '2026-12-03 05:20:34.055840+00:00', null, null, 'MX', 'EN_GESTION', 6, 5, 4
+5, 'TRX-P68-04', '2026-12-03 05:20:34.055840+00:00', null, null, 'US', 'EN_GESTION', 7, 6, 5
+6, 'TRX-P68-05', '2026-12-03 05:20:34.055840+00:00', null, null, 'MX', 'EN_GESTION', 8, 7, 6
+7, 'TRX-P68-06', '2026-12-03 05:20:34.055840+00:00', null, null, 'US', 'EN_GESTION', 9, 8, 7
+8, 'TRX-P68-07', '2026-12-03 05:20:34.055840+00:00', null, null, 'MX', 'EN_GESTION', 10, 9, 8
+9, 'TRX-P68-08', '2026-12-03 05:20:34.055840+00:00', null, null, 'US', 'EN_GESTION', 11, 10, 9
+10, 'TRX-P68-09', '2026-12-03 05:20:34.055840+00:00', null, null, 'MX', 'EN_GESTION', 12, 11, 10
+11, 'TRX-P68-10', '2026-12-03 05:20:34.055840+00:00', null, null, 'US', 'EN_GESTION', 13, 12, 11
+12, 'TRX-P68-11', '2026-12-03 05:20:34.055840+00:00', null, null, 'MX', 'EN_GESTION', 14, 13, 12
+}
+
+partida = {
+id_operacion:number, num_partida:number, descripcion:string, fraccion_arancelaria:string, pais_origen:string, cantidad:number, unidad_comercial:string, valor_unitario:number, moneda:string
+1, 1, 'Equipos informáticos de demostración', null, 'CN', 20.0000, 'PIEZA', 350.0000, 'USD'
+2, 1, 'Mercancia ficticia 1', null, 'CN', 10.0000, 'PIEZA', 105.0000, 'USD'
+3, 1, 'Mercancia ficticia 2', null, 'CN', 20.0000, 'PIEZA', 110.0000, 'USD'
+4, 1, 'Mercancia ficticia 3', null, 'CN', 30.0000, 'PIEZA', 115.0000, 'USD'
+5, 1, 'Mercancia ficticia 4', null, 'CN', 40.0000, 'PIEZA', 120.0000, 'USD'
+6, 1, 'Mercancia ficticia 5', null, 'CN', 50.0000, 'PIEZA', 125.0000, 'USD'
+7, 1, 'Mercancia ficticia 6', null, 'CN', 60.0000, 'PIEZA', 130.0000, 'USD'
+8, 1, 'Mercancia ficticia 7', null, 'CN', 70.0000, 'PIEZA', 135.0000, 'USD'
+9, 1, 'Mercancia ficticia 8', null, 'CN', 80.0000, 'PIEZA', 140.0000, 'USD'
+10, 1, 'Mercancia ficticia 9', null, 'CN', 90.0000, 'PIEZA', 145.0000, 'USD'
+11, 1, 'Mercancia ficticia 10', null, 'CN', 100.0000, 'PIEZA', 150.0000, 'USD'
+12, 1, 'Mercancia ficticia 11', null, 'CN', 110.0000, 'PIEZA', 155.0000, 'USD'
+}
+
+pedimento = {
+id_documento:number, num_version:number, referencia_pedimento:string, clave_documental:string, fecha_pago:date, contribuciones_mxn:number
+2, 1, 'P-P68-1', 'DEMO', null, null
+4, 1, 'P-P68-2', 'DEMO', null, null
+6, 1, 'P-P68-3', 'DEMO', null, null
+8, 1, 'P-P68-4', 'DEMO', null, null
+10, 1, 'P-P68-5', 'DEMO', null, null
+12, 1, 'P-P68-6', 'DEMO', null, null
+14, 1, 'P-P68-7', 'DEMO', null, null
+16, 1, 'P-P68-8', 'DEMO', null, null
+18, 1, 'P-P68-9', 'DEMO', null, null
+20, 1, 'P-P68-10', 'DEMO', null, null
+}
+
+politica_requisitos = {
+id_politica:number, direccion:string, numero_version:number, vigente_desde:date, vigente_hasta:date, estado:string, id_regimen:number
+1, 'IMP', 1, 2020-01-01, null, 'PUBLICADA', 1
+2, 'IMP', 1, 2020-01-01, null, 'PUBLICADA', 2
+3, 'EXP', 1, 2020-01-01, null, 'PUBLICADA', 3
+4, 'IMP', 1, 2020-01-01, null, 'PUBLICADA', 4
+5, 'EXP', 1, 2020-01-01, null, 'PUBLICADA', 5
+6, 'IMP', 1, 2020-01-01, null, 'PUBLICADA', 6
+7, 'EXP', 1, 2020-01-01, null, 'PUBLICADA', 7
+8, 'IMP', 1, 2020-01-01, null, 'PUBLICADA', 8
+9, 'EXP', 1, 2020-01-01, null, 'PUBLICADA', 9
+10, 'IMP', 1, 2020-01-01, null, 'PUBLICADA', 10
+11, 'EXP', 1, 2020-01-01, null, 'PUBLICADA', 11
+12, 'IMP', 1, 2020-01-01, null, 'PUBLICADA', 12
+}
+
+regimen_aduanero = {
+id_regimen:number, clave:string, nombre:string, activo:boolean
+1, 'DEMO', 'Régimen de prueba (no oficial)', true
+2, 'P68R1', 'Regimen ficticio 1', true
+3, 'P68R2', 'Regimen ficticio 2', true
+4, 'P68R3', 'Regimen ficticio 3', true
+5, 'P68R4', 'Regimen ficticio 4', true
+6, 'P68R5', 'Regimen ficticio 5', true
+7, 'P68R6', 'Regimen ficticio 6', true
+8, 'P68R7', 'Regimen ficticio 7', true
+9, 'P68R8', 'Regimen ficticio 8', true
+10, 'P68R9', 'Regimen ficticio 9', true
+11, 'P68R10', 'Regimen ficticio 10', true
+12, 'P68R11', 'Regimen ficticio 11', true
+}
+
+regla_requisito = {
+id_politica:number, num_regla:number, obligatorio:boolean, cantidad_minima:number, fundamento:string, id_tipo_documento:number
+1, 1, true, 1, 'Regla sintética de demostración; no obligación legal', 1
+1, 2, true, 1, 'Regla sintética de demostración; no obligación legal', 2
+1, 3, true, 1, 'Regla sintética de demostración; no obligación legal', 3
+2, 1, true, 1, 'Regla ficticia de clase', 1
+2, 2, true, 1, 'Regla ficticia de clase', 2
+3, 1, true, 1, 'Regla ficticia de clase', 1
+3, 2, true, 1, 'Regla ficticia de clase', 2
+4, 1, true, 1, 'Regla ficticia de clase', 1
+4, 2, true, 1, 'Regla ficticia de clase', 2
+5, 1, true, 1, 'Regla ficticia de clase', 1
+5, 2, true, 1, 'Regla ficticia de clase', 2
+6, 1, true, 1, 'Regla ficticia de clase', 1
+6, 2, true, 1, 'Regla ficticia de clase', 2
+7, 1, true, 1, 'Regla ficticia de clase', 1
+7, 2, true, 1, 'Regla ficticia de clase', 2
+8, 1, true, 1, 'Regla ficticia de clase', 1
+8, 2, true, 1, 'Regla ficticia de clase', 2
+9, 1, true, 1, 'Regla ficticia de clase', 1
+9, 2, true, 1, 'Regla ficticia de clase', 2
+10, 1, true, 1, 'Regla ficticia de clase', 1
+10, 2, true, 1, 'Regla ficticia de clase', 2
+11, 1, true, 1, 'Regla ficticia de clase', 1
+11, 2, true, 1, 'Regla ficticia de clase', 2
+12, 1, true, 1, 'Regla ficticia de clase', 1
+}
+
+requisito_operacion = {
+id_requisito:number, origen:string, obligatorio:boolean, cantidad_minima:number, motivo:string, id_operacion:number, id_tipo_documento:number
+1, 'POLITICA', true, 1, null, 1, 1
+2, 'POLITICA', true, 1, null, 1, 2
+3, 'POLITICA', true, 1, null, 1, 3
+4, 'POLITICA', true, 1, null, 2, 1
+5, 'POLITICA', true, 1, null, 2, 2
+6, 'POLITICA', true, 1, null, 3, 1
+7, 'POLITICA', true, 1, null, 3, 2
+8, 'POLITICA', true, 1, null, 4, 1
+9, 'POLITICA', true, 1, null, 4, 2
+10, 'POLITICA', true, 1, null, 5, 1
+11, 'POLITICA', true, 1, null, 5, 2
+12, 'POLITICA', true, 1, null, 6, 1
+13, 'POLITICA', true, 1, null, 6, 2
+14, 'POLITICA', true, 1, null, 7, 1
+15, 'POLITICA', true, 1, null, 7, 2
+16, 'POLITICA', true, 1, null, 8, 1
+17, 'POLITICA', true, 1, null, 8, 2
+18, 'POLITICA', true, 1, null, 9, 1
+19, 'POLITICA', true, 1, null, 9, 2
+20, 'POLITICA', true, 1, null, 10, 1
+21, 'POLITICA', true, 1, null, 10, 2
+22, 'POLITICA', true, 1, null, 11, 1
+23, 'POLITICA', true, 1, null, 11, 2
+24, 'POLITICA', true, 1, null, 12, 1
+}
+
+tipo_documento = {
+id_tipo_documento:number, codigo:string, nombre:string, categoria_estructural:string
+1, 'FAC', 'Factura comercial', 'FACTURA'
+2, 'PED', 'Pedimento', 'PEDIMENTO'
+3, 'EMP', 'Lista de empaque', 'GENERICO'
+4, 'P68T1', 'Documento de prueba 1', 'GENERICO'
+5, 'P68T2', 'Documento de prueba 2', 'GENERICO'
+6, 'P68T3', 'Documento de prueba 3', 'GENERICO'
+7, 'P68T4', 'Documento de prueba 4', 'GENERICO'
+8, 'P68T5', 'Documento de prueba 5', 'GENERICO'
+9, 'P68T6', 'Documento de prueba 6', 'GENERICO'
+10, 'P68T7', 'Documento de prueba 7', 'GENERICO'
+}
+
+version_documento = {
+id_documento:number, num_version:number, nombre_archivo:string, localizador_privado:string, hash_sha256:string, cargada_en:string, vence_en:string, resultado_revision:string, revisada_en:string, observaciones:string, revisor_id_empleado:number
+1, 1, 'demo.pdf', 'demo/1', '0000000000000000000000000000000000000000000000000000000000000001', '2026-12-03 05:20:34.055840+00:00', null, 'PENDIENTE', null, null, null
+2, 1, 'demo.pdf', 'demo/2', '0000000000000000000000000000000000000000000000000000000000000002', '2026-12-03 05:20:34.055840+00:00', null, 'PENDIENTE', null, null, null
+3, 1, 'demo.pdf', 'demo/3', '0000000000000000000000000000000000000000000000000000000000000003', '2026-12-03 05:20:34.055840+00:00', null, 'PENDIENTE', null, null, null
+4, 1, 'demo.pdf', 'demo/4', '0000000000000000000000000000000000000000000000000000000000000004', '2026-12-03 05:20:34.055840+00:00', null, 'PENDIENTE', null, null, null
+5, 1, 'demo.pdf', 'demo/5', '0000000000000000000000000000000000000000000000000000000000000005', '2026-12-03 05:20:34.055840+00:00', null, 'PENDIENTE', null, null, null
+6, 1, 'demo.pdf', 'demo/6', '0000000000000000000000000000000000000000000000000000000000000006', '2026-12-03 05:20:34.055840+00:00', null, 'PENDIENTE', null, null, null
+7, 1, 'demo.pdf', 'demo/7', '0000000000000000000000000000000000000000000000000000000000000007', '2026-12-03 05:20:34.055840+00:00', null, 'PENDIENTE', null, null, null
+8, 1, 'demo.pdf', 'demo/8', '0000000000000000000000000000000000000000000000000000000000000008', '2026-12-03 05:20:34.055840+00:00', null, 'PENDIENTE', null, null, null
+9, 1, 'demo.pdf', 'demo/9', '0000000000000000000000000000000000000000000000000000000000000009', '2026-12-03 05:20:34.055840+00:00', null, 'PENDIENTE', null, null, null
+10, 1, 'demo.pdf', 'demo/10', '000000000000000000000000000000000000000000000000000000000000000a', '2026-12-03 05:20:34.055840+00:00', null, 'PENDIENTE', null, null, null
+11, 1, 'demo.pdf', 'demo/11', '000000000000000000000000000000000000000000000000000000000000000b', '2026-12-03 05:20:34.055840+00:00', null, 'PENDIENTE', null, null, null
+12, 1, 'demo.pdf', 'demo/12', '000000000000000000000000000000000000000000000000000000000000000c', '2026-12-03 05:20:34.055840+00:00', null, 'PENDIENTE', null, null, null
+13, 1, 'demo.pdf', 'demo/13', '000000000000000000000000000000000000000000000000000000000000000d', '2026-12-03 05:20:34.055840+00:00', null, 'PENDIENTE', null, null, null
+14, 1, 'demo.pdf', 'demo/14', '000000000000000000000000000000000000000000000000000000000000000e', '2026-12-03 05:20:34.055840+00:00', null, 'PENDIENTE', null, null, null
+15, 1, 'demo.pdf', 'demo/15', '000000000000000000000000000000000000000000000000000000000000000f', '2026-12-03 05:20:34.055840+00:00', null, 'PENDIENTE', null, null, null
+16, 1, 'demo.pdf', 'demo/16', '0000000000000000000000000000000000000000000000000000000000000010', '2026-12-03 05:20:34.055840+00:00', null, 'PENDIENTE', null, null, null
+17, 1, 'demo.pdf', 'demo/17', '0000000000000000000000000000000000000000000000000000000000000011', '2026-12-03 05:20:34.055840+00:00', null, 'PENDIENTE', null, null, null
+18, 1, 'demo.pdf', 'demo/18', '0000000000000000000000000000000000000000000000000000000000000012', '2026-12-03 05:20:34.055840+00:00', null, 'PENDIENTE', null, null, null
+19, 1, 'demo.pdf', 'demo/19', '0000000000000000000000000000000000000000000000000000000000000013', '2026-12-03 05:20:34.055840+00:00', null, 'PENDIENTE', null, null, null
+20, 1, 'demo.pdf', 'demo/20', '0000000000000000000000000000000000000000000000000000000000000014', '2026-12-03 05:20:34.055840+00:00', null, 'PENDIENTE', null, null, null
+21, 1, 'demo.pdf', 'demo/21', '0000000000000000000000000000000000000000000000000000000000000015', '2026-12-03 05:20:34.055840+00:00', null, 'PENDIENTE', null, null, null
+}

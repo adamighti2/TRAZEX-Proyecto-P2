@@ -1,0 +1,1 @@
+SELECT DISTINCT categoria_estructural FROM tipo_documento;

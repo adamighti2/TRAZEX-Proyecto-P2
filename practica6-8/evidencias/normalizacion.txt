@@ -1,0 +1,3 @@
+Filas originales: 24
+Filas reconstruidas: 24
+Diferencia simetrica: 0 (verificada por la migracion 06).

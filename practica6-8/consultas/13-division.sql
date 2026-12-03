@@ -1,0 +1,1 @@
+SELECT DISTINCT r.id_operacion FROM requisito_operacion r WHERE NOT EXISTS (SELECT 1 FROM tipo_documento t WHERE t.codigo IN ('FAC','PED') AND NOT EXISTS (SELECT 1 FROM requisito_operacion x WHERE x.id_operacion=r.id_operacion AND x.id_tipo_documento=t.id_tipo_documento));

@@ -1,0 +1,66 @@
+name: Test practices 6-8
+on:
+  push:
+    branches: [practica6-8]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  clean-clone:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run PostgreSQL migrations, queries and export
+        id: sql
+        run: docker compose -f practica6-8/compose.yaml up --build --abort-on-container-exit --exit-code-from consultas
+      - name: Install browser for actual RelaX execution
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Capture and compare actual RelaX results
+        id: relax
+        continue-on-error: true
+        run: python practica6-8/relax/capturar.py
+      - name: Upload actual outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: practica68-evidencias
+          path: |
+            practica6-8/relax/grupo.txt
+            practica6-8/evidencias/
+      - name: Version actual outputs on the practice branch
+        if: always() && steps.sql.outcome == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/practica6-8'
+        shell: bash
+        run: |
+          git fetch origin practica6-8
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/practica6-8)" ]; then
+            echo "Branch changed during run; will not overwrite later work"
+            exit 0
+          fi
+          python practica6-8/relax/registrar-evidencias.py
+          git add -f practica6-8/relax/grupo.txt practica6-8/evidencias/sql practica6-8/evidencias/normalizacion.txt
+          git add README.md practica6-8/algebra.md practica6-8/integrantes/adan-esparza.md
+          if [ -d practica6-8/evidencias/agua ]; then
+            git add -f practica6-8/evidencias/agua
+          fi
+          if [ -f practica6-8/evidencias/relax/comparacion.txt ]; then
+            git add -f practica6-8/evidencias/relax/comparacion.txt
+            while IFS= read -r line; do
+              if [[ "$line" == *": OK"* ]]; then
+                id="${line%%:*}"
+                git add -f practica6-8/evidencias/relax/"$id"*.png
+              fi
+            done < practica6-8/evidencias/relax/comparacion.txt
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || (git commit -m "Registra resultados reales de la ejecución automática" && git push origin HEAD:practica6-8)
+      - name: Stop containers
+        if: always()
+        run: docker compose -f practica6-8/compose.yaml down
+      - name: Report RelaX failure explicitly
+        if: always() && steps.relax.outcome == 'failure'
+        run: exit 1

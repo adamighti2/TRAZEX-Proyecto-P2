@@ -1,0 +1,16 @@
+01: OK, 1 filas iguales a PostgreSQL.
+02: OK, 3 filas iguales a PostgreSQL.
+03: OK, 5 filas iguales a PostgreSQL.
+04: OK, 12 filas iguales a PostgreSQL.
+05: OK, 3 filas iguales a PostgreSQL.
+06: OK, 11 filas iguales a PostgreSQL.
+07: OK, 4 filas iguales a PostgreSQL.
+08: OK, 12 filas iguales a PostgreSQL.
+09: OK, 7 filas iguales a PostgreSQL.
+10: OK, 15 filas iguales a PostgreSQL.
+11: OK, 2 filas iguales a PostgreSQL.
+12: OK, 1 filas iguales a PostgreSQL.
+13: OK, 11 filas iguales a PostgreSQL.
+14: OK, 31 filas iguales a PostgreSQL.
+15: OK, 1 filas iguales a PostgreSQL.
+16: OK, 5 filas iguales a PostgreSQL.

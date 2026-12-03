@@ -1,0 +1,47 @@
+01. ¿Cuál es el tipo documental con código FAC?
+sigma codigo = 'FAC' (tipo_documento)
+
+02. ¿Qué categorías documentales existen?
+pi categoria_estructural (tipo_documento)
+
+03. ¿Cuáles son los folios y destinos de las operaciones hacia Estados Unidos?
+pi folio, pais_destino (sigma pais_destino = 'US' (operacion))
+
+04. ¿Qué clientes tienen operaciones hacia México o Estados Unidos?
+(pi id_cliente (sigma pais_destino = 'MX' (operacion))) union (pi id_cliente (sigma pais_destino = 'US' (operacion)))
+
+05. ¿Qué clientes todavía no tienen una operación?
+(pi id_cliente (cliente)) except (pi id_cliente (operacion))
+
+06. ¿Qué clientes tienen teléfono registrado y una operación?
+(pi id_cliente (cliente_telefono)) intersect (pi id_cliente (operacion))
+
+07. ¿Qué combinaciones hipotéticas hay entre los clientes Alfa y Beta y los tipos FAC y PED?
+(pi rfc (sigma rfc = 'DEM260101A01' or rfc = 'DEM260101B02' (cliente))) cross join (pi codigo (sigma codigo = 'FAC' or codigo = 'PED' (tipo_documento)))
+
+08. ¿Quién es el cliente titular de cada operación?
+pi folio, razon_social ((pi id_cliente, razon_social (cliente)) join (pi id_cliente, folio (operacion)))
+
+09. ¿Qué partidas de al menos 50 unidades pertenecen a cada folio?
+pi operacion.folio, partida.descripcion (operacion join operacion.id_operacion = partida.id_operacion and partida.cantidad >= 50 (partida))
+
+10. ¿Qué folios tiene cada cliente, incluidos los que no tienen operaciones?
+pi rfc, folio ((pi id_cliente, rfc (cliente)) left outer join (pi id_cliente, folio (operacion)))
+
+11. ¿Cuántas operaciones hay por país de destino?
+gamma pais_destino; count(*)->total (operacion)
+
+12. ¿Cuántas unidades se registraron por unidad comercial?
+gamma unidad_comercial; sum(cantidad)->unidades (partida)
+
+13. ¿Qué operaciones requieren todos los tipos FAC y PED?
+(pi id_operacion, id_tipo_documento (requisito_operacion)) / (pi id_tipo_documento (sigma codigo = 'FAC' or codigo = 'PED' (tipo_documento)))
+
+14. ¿Qué tipos documentales se usan en requisitos y cuáles aún no se utilizan?
+pi codigo, id_requisito ((pi id_tipo_documento, codigo (tipo_documento)) left outer join (pi id_tipo_documento, id_requisito (requisito_operacion)))
+
+15. ¿Cuántos embarques existen por modalidad de transporte?
+gamma modalidad; count(*)->total (embarque)
+
+16. ¿Qué operaciones tienen incidencias de severidad alta?
+pi id_operacion (sigma severidad = 'ALTA' (incidencia))
