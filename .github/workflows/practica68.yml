@@ -8,10 +8,18 @@ on:
 jobs:
   clean-clone:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - name: Run PostgreSQL migrations, queries and export
         run: docker compose -f practica6-8/compose.yaml up --build --abort-on-container-exit --exit-code-from consultas
+      - name: Install browser for actual RelaX execution
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Capture and compare actual RelaX results
+        run: python practica6-8/relax/capturar.py
       - name: Upload actual outputs
         if: always()
         uses: actions/upload-artifact@v4
@@ -19,7 +27,7 @@ jobs:
           name: practica68-evidencias
           path: |
             practica6-8/relax/grupo.txt
-            practica6-8/evidencias/sql/
+            practica6-8/evidencias/
       - name: Stop containers
         if: always()
         run: docker compose -f practica6-8/compose.yaml down

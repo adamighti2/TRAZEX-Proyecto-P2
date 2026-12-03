@@ -19,11 +19,13 @@ services:
   consultas:
     build: .
     environment:
+      P68_REQUIRE_AGUA: ${P68_REQUIRE_AGUA:-0}
       DATABASE_URL: postgresql://trazex_admin:${P68_DB_PASSWORD:-practica68_test_only}@db:5432/trazex
     depends_on:
       db:
         condition: service_healthy
     volumes:
       - .:/work
+      - ../agua:/agua:ro
 volumes:
   p68datos:
