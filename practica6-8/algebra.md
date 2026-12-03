@@ -18,7 +18,7 @@ SQL:
 SELECT * FROM tipo_documento WHERE codigo='FAC';
 ```
 
-Resultado PostgreSQL: [CSV](evidencias/sql/01.csv), 1 fila.
+Resultado PostgreSQL: [CSV](evidencias/sql/01.csv), 1 filas.
 
 Captura de RelaX: [árbol y resultado](evidencias/relax/01.png). Cotejo: 01: OK, 1 fila iguales a PostgreSQL.
 
@@ -118,7 +118,7 @@ SQL:
 SELECT id_cliente FROM cliente_telefono INTERSECT SELECT id_cliente FROM operacion;
 ```
 
-Resultado PostgreSQL: [CSV](evidencias/sql/06.csv), 11 fila.
+Resultado PostgreSQL: [CSV](evidencias/sql/06.csv), 11 filas.
 
 Captura de RelaX: [árbol y resultado](evidencias/relax/06.png). Cotejo: 06: OK, 11 fila iguales a PostgreSQL.
 
@@ -238,7 +238,7 @@ SQL:
 SELECT unidad_comercial,SUM(cantidad) AS unidades FROM partida GROUP BY unidad_comercial;
 ```
 
-Resultado PostgreSQL: [CSV](evidencias/sql/12.csv), 1 fila.
+Resultado PostgreSQL: [CSV](evidencias/sql/12.csv), 1 filas.
 
 Captura de RelaX: [árbol y resultado](evidencias/relax/12.png). Cotejo: 12: OK, 1 fila iguales a PostgreSQL.
 
@@ -258,7 +258,7 @@ SQL:
 SELECT DISTINCT r.id_operacion FROM requisito_operacion r WHERE NOT EXISTS (SELECT 1 FROM tipo_documento t WHERE t.codigo IN ('FAC','PED') AND NOT EXISTS (SELECT 1 FROM requisito_operacion x WHERE x.id_operacion=r.id_operacion AND x.id_tipo_documento=t.id_tipo_documento));
 ```
 
-Resultado PostgreSQL: [CSV](evidencias/sql/13.csv), 11 fila.
+Resultado PostgreSQL: [CSV](evidencias/sql/13.csv), 11 filas.
 
 Captura de RelaX: [árbol y resultado](evidencias/relax/13.png). Cotejo: 13: OK, 11 fila iguales a PostgreSQL.
 
