@@ -1,0 +1,29 @@
+name: trazex-practica68
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: trazex
+      POSTGRES_USER: trazex_admin
+      POSTGRES_PASSWORD: ${P68_DB_PASSWORD:-practica68_test_only}
+    volumes:
+      - p68datos:/var/lib/postgresql/data
+      - ../sql/01_esquema.sql:/docker-entrypoint-initdb.d/01_esquema.sql:ro
+      - ../sql/02_migracion.sql:/docker-entrypoint-initdb.d/02_migracion.sql:ro
+      - ../sql/03_carga.sql:/docker-entrypoint-initdb.d/03_carga.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trazex_admin -d trazex -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  consultas:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://trazex_admin:${P68_DB_PASSWORD:-practica68_test_only}@db:5432/trazex
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - .:/work
+volumes:
+  p68datos:

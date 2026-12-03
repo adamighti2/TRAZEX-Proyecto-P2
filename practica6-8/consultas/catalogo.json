@@ -1,0 +1,114 @@
+[
+  {
+    "id": "01",
+    "archivo": "01-seleccion.sql",
+    "pregunta": "¿Cuál es el tipo documental con código FAC?",
+    "algebra": "sigma codigo = 'FAC' (tipo_documento)",
+    "nota": "La selección conserva filas que cumplen la condición."
+  },
+  {
+    "id": "02",
+    "archivo": "02-proyeccion.sql",
+    "pregunta": "¿Qué categorías documentales existen?",
+    "algebra": "pi categoria_estructural (tipo_documento)",
+    "nota": "La proyección elimina columnas y duplicados."
+  },
+  {
+    "id": "03",
+    "archivo": "03-seleccion-proyeccion.sql",
+    "pregunta": "¿Cuáles son los folios y destinos de las operaciones hacia Estados Unidos?",
+    "algebra": "pi folio, pais_destino (sigma pais_destino = 'US' (operacion))",
+    "nota": "Se filtra y luego se eligen columnas."
+  },
+  {
+    "id": "04",
+    "archivo": "04-union.sql",
+    "pregunta": "¿Qué clientes tienen operaciones hacia México o Estados Unidos?",
+    "algebra": "(pi id_cliente (sigma pais_destino = 'MX' (operacion))) union (pi id_cliente (sigma pais_destino = 'US' (operacion)))",
+    "nota": "Ambos operandos tienen una columna numérica id_cliente."
+  },
+  {
+    "id": "05",
+    "archivo": "05-diferencia.sql",
+    "pregunta": "¿Qué clientes todavía no tienen una operación?",
+    "algebra": "(pi id_cliente (cliente)) except (pi id_cliente (operacion))",
+    "nota": "La diferencia conserva los clientes del primer conjunto que no aparecen en el segundo."
+  },
+  {
+    "id": "06",
+    "archivo": "06-interseccion.sql",
+    "pregunta": "¿Qué clientes tienen teléfono registrado y una operación?",
+    "algebra": "(pi id_cliente (cliente_telefono)) intersect (pi id_cliente (operacion))",
+    "nota": "Los operandos son compatibles por nombre y tipo."
+  },
+  {
+    "id": "07",
+    "archivo": "07-producto.sql",
+    "pregunta": "¿Qué combinaciones hipotéticas hay entre los clientes Alfa y Beta y los tipos FAC y PED?",
+    "algebra": "(pi rfc (sigma rfc = 'DEM260101A01' or rfc = 'DEM260101B02' (cliente))) cross join (pi codigo (sigma codigo = 'FAC' or codigo = 'PED' (tipo_documento)))",
+    "nota": "Combina todas las parejas, incluso si nunca hubo un requisito real; por eso suele acompañarse de una condición."
+  },
+  {
+    "id": "08",
+    "archivo": "08-reunion-natural.sql",
+    "pregunta": "¿Quién es el cliente titular de cada operación?",
+    "algebra": "pi folio, razon_social ((pi id_cliente, razon_social (cliente)) join (pi id_cliente, folio (operacion)))",
+    "nota": "La reunión usa el único atributo común id_cliente y descarta clientes sin operación."
+  },
+  {
+    "id": "09",
+    "archivo": "09-reunion-theta.sql",
+    "pregunta": "¿Qué partidas de al menos 50 unidades pertenecen a cada folio?",
+    "algebra": "pi operacion.folio, partida.descripcion (operacion join operacion.id_operacion = partida.id_operacion and partida.cantidad >= 50 (partida))",
+    "nota": "La condición combina igualdad de claves y una comparación de cantidad."
+  },
+  {
+    "id": "10",
+    "archivo": "10-reunion-externa.sql",
+    "pregunta": "¿Qué folios tiene cada cliente, incluidos los que no tienen operaciones?",
+    "algebra": "pi rfc, folio ((pi id_cliente, rfc (cliente)) left outer join (pi id_cliente, folio (operacion)))",
+    "nota": "Se conservan clientes sin coincidencia, con folio nulo."
+  },
+  {
+    "id": "11",
+    "archivo": "11-agrupar-destino.sql",
+    "pregunta": "¿Cuántas operaciones hay por país de destino?",
+    "algebra": "gamma pais_destino; count(*)->total (operacion)",
+    "nota": "Cada país produce una sola fila de resumen."
+  },
+  {
+    "id": "12",
+    "archivo": "12-agrupar-unidades.sql",
+    "pregunta": "¿Cuántas unidades se registraron por unidad comercial?",
+    "algebra": "gamma unidad_comercial; sum(cantidad)->unidades (partida)",
+    "nota": "No se suman unidades comerciales diferentes."
+  },
+  {
+    "id": "13",
+    "archivo": "13-division.sql",
+    "pregunta": "¿Qué operaciones requieren todos los tipos FAC y PED?",
+    "algebra": "(pi id_operacion, id_tipo_documento (requisito_operacion)) / (pi id_tipo_documento (sigma codigo = 'FAC' or codigo = 'PED' (tipo_documento)))",
+    "nota": "La división exige que no falte ningún tipo del divisor."
+  },
+  {
+    "id": "14",
+    "archivo": "14-individual-externa.sql",
+    "pregunta": "¿Qué tipos documentales se usan en requisitos y cuáles aún no se utilizan?",
+    "algebra": "pi codigo, id_requisito ((pi id_tipo_documento, codigo (tipo_documento)) left outer join (pi id_tipo_documento, id_requisito (requisito_operacion)))",
+    "nota": "Los tipos no utilizados aparecen con requisito nulo."
+  },
+  {
+    "id": "15",
+    "archivo": "15-individual-agrupar.sql",
+    "pregunta": "¿Cuántos embarques existen por modalidad de transporte?",
+    "algebra": "gamma modalidad; count(*)->total (embarque)",
+    "nota": "Se cuentan embarques por modalidad."
+  },
+  {
+    "id": "16",
+    "archivo": "16-individual-seleccion.sql",
+    "pregunta": "¿Qué operaciones tienen incidencias de severidad alta?",
+    "algebra": "pi id_operacion (sigma severidad = 'ALTA' (incidencia))",
+    "nota": "Primero se filtran incidencias y después se eliminan identificadores repetidos."
+  }
+]
